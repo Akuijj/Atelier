@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Interactive Furniture Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-building">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <h1 class="sr-only">Atelier — Interactive Architectural Furniture Store</h1>
+
+  <!-- Understated Architectural Site Navigation (Connects all 8 pages without cluttering facades) -->
+  <div id="atelier-site-header"></div>
+
+  <!-- Whisper-Quiet Back Control (Visible ONLY when zoomed into 1 building out of multiple) -->
+  <button type="button" class="district-back-pill" id="back-to-district-btn" aria-label="Back to all buildings" style="display:none;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    <span>All Buildings</span>
+  </button>
+
+  <!-- TIER 2 & 3: Adaptive Multi-Building Boulevard / Architectural District -->
+  <section class="district-stage" id="district-stage" style="display:none;" aria-label="Architectural building catalog">
+    <!-- Floating Glass Index Bar (Visible ONLY when 6+ buildings exist) -->
+    <div class="district-index-bar" id="district-index-bar" style="display:none;">
+      <div class="district-purposes" id="district-purposes" role="tablist" aria-label="Filter by purpose"></div>
+      <div class="district-index-right">
+        <div class="district-search-wrap">
+          <svg class="district-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="district-search" class="district-search-input" placeholder="Search buildings..." aria-label="Search buildings" />
+        </div>
+        <div class="district-density-group" role="group" aria-label="View density">
+          <button type="button" class="district-density-btn is-active" data-density="street" aria-pressed="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Street</span>
+          </button>
+          <button type="button" class="district-density-btn" data-density="skyline" aria-pressed="false">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9h4v12"/><path d="M10 21V5h4v16"/><path d="M15 21v-8h4v8"/></svg>
+            <span>Skyline</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="district-canvas" id="district-canvas"></div>
+    <div class="district-sentinel" id="district-sentinel" aria-hidden="true"></div>
+  </section>
+
+  <!-- TIER 1 / ZOOMED HERO: Interactive 3D Cutaway Building -->
+  <main class="building-viewport" id="hero-stage" tabindex="-1">
+    <div id="main-content"></div>
+    <div class="arch-building" id="arch-building" data-facade="concrete_timber" aria-label="Interactive architectural building">
+      <!-- 3D Architectural Roof & Stairwell Penthouse -->
+      <div class="arch-roof" aria-hidden="true">
+        <div class="arch-penthouse">
+          <div class="arch-penthouse-side"></div>
+          <div class="arch-penthouse-top"></div>
+          <div class="arch-penthouse-front">
+            <div class="arch-penthouse-window"></div>
+          </div>
+        </div>
+        <div class="arch-roof-top"></div>
+        <div class="arch-roof-front-wrap">
+          <div class="arch-roof-side"></div>
+          <div class="arch-roof-slab"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic 3D Floors rendered bottom-to-top -->
+      <div class="arch-floors" id="arch-floors" role="group" aria-label="Select a floor"></div>
+
+      <!-- 3D Concrete Foundation Plinth, Architectural Streetscape & Cast Shadow -->
+      <div class="arch-base" aria-hidden="true">
+        <div class="arch-plinth-wrap">
+          <div class="arch-plinth-side"></div>
+          <div class="arch-plinth-front">
+            <span class="arch-plinth-stamp" id="hero-building-stamp"></span>
+          </div>
+        </div>
+        <div class="arch-ground-shadow"></div>
+        <div class="arch-sidewalk"></div>
+
+        <!-- Architectural Scale-Model Tree (Left Ground) -->
+        <div class="street-tree">
+          <svg viewBox="0 0 130 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="48" cy="182" rx="44" ry="7" fill="rgba(28, 24, 19, 0.14)" />
+            <path d="M56 177 L88 177 L92 183 L52 183 Z" fill="#c7c3ba" />
+            <path d="M60 177 L84 177 L86 180 L58 180 Z" fill="#8b857a" />
+            <path d="M72 179 C71 154 71 132 72 104" stroke="#5a4738" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M72 132 C62 122 54 114 46 105" stroke="#5a4738" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M72 122 C82 112 91 105 97 97" stroke="#5a4738" stroke-width="3" stroke-linecap="round" />
+            <circle cx="48" cy="94" r="30" fill="#526a48" />
+            <circle cx="94" cy="92" r="28" fill="#5e7952" />
+            <circle cx="72" cy="74" r="36" fill="#68845b" />
+            <circle cx="57" cy="64" r="24" fill="#769367" />
+            <circle cx="84" cy="60" r="26" fill="#83a072" opacity="0.92" />
+            <circle cx="74" cy="48" r="22" fill="#8fa97e" opacity="0.88" />
+            <ellipse cx="68" cy="108" rx="34" ry="12" fill="#3f5437" opacity="0.42" />
+          </svg>
+        </div>
+
+        <!-- Modern Minimalist Street Lamp (Right Ground) -->
+        <div class="street-lamp">
+          <svg viewBox="0 0 110 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="lampHalo" cx="50%" cy="22%" r="60%">
+                <stop offset="0%" stop-color="#ffe8b5" stop-opacity="0.72" />
+                <stop offset="45%" stop-color="#ffd991" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#ffd991" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="lampBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#ffebc2" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#ffebc2" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="44" cy="207" rx="34" ry="6" fill="rgba(28, 24, 19, 0.13)" />
+            <ellipse cx="36" cy="206" rx="28" ry="5" fill="rgba(255, 224, 158, 0.28)" />
+            <path d="M26 42 L48 42 L70 206 L4 206 Z" fill="url(#lampBeam)" />
+            <circle cx="37" cy="40" r="32" fill="url(#lampHalo)" />
+            <rect x="64" y="198" width="14" height="9" rx="1.5" fill="#2c2d30" />
+            <rect x="68.5" y="28" width="5" height="172" fill="#35373a" />
+            <path d="M71 31 Q71 22 61 22 L32 22" stroke="#35373a" stroke-width="4" stroke-linecap="round" fill="none" />
+            <rect x="24" y="20" width="24" height="6" rx="3" fill="#27282b" />
+            <rect x="28" y="26" width="16" height="3.5" rx="1.75" fill="#fff4d6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="transition-veil" id="transition-veil" aria-hidden="true"></div>
+  <div id="atelier-site-footer"></div>
+
+  <script src="js/site-shell.js"></script>
+  <script src="js/building.js"></script>
+</body>
+</html>

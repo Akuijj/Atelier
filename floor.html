@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Floor Walkthrough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-walkthrough">
+  <a href="#walkthrough-canvas" class="skip-link">Skip to walkthrough</a>
+  <h1 class="sr-only">Interactive Architectural Floor Walkthrough</h1>
+
+  <!-- Whisper-Quiet Floating Walkthrough Nav Pill -->
+  <header class="walkthrough-mini-nav" aria-label="Walkthrough navigation">
+    <a href="index.html" class="walkthrough-nav-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <span>Buildings</span>
+    </a>
+    <a href="catalog.html" class="walkthrough-nav-pill">Catalog</a>
+    <a href="accessibility.html" class="walkthrough-nav-pill">SDG 9.c</a>
+  </header>
+
+  <!-- Minimal Frame Preloader -->
+  <div class="walkthrough-loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+    <div class="loader-text" id="loader-text">0%</div>
+  </div>
+
+  <!-- Clean Full-Viewport Walkthrough Canvas -->
+  <div class="walkthrough-viewport">
+    <canvas id="walkthrough-canvas"></canvas>
+  </div>
+
+  <!-- Circular Glass Hotspot Buttons Layer -->
+  <div class="hotspots-layer" id="hotspots-layer" aria-label="Interactive furniture items"></div>
+
+  <!-- Minimal Architectural Progress Rail & Room Indicator -->
+  <div class="walkthrough-hud-bottom" aria-hidden="true">
+    <div class="walkthrough-room-pill" id="walkthrough-room-pill">01 / 06</div>
+    <div class="walkthrough-progress-rail" id="walkthrough-progress-rail">
+      <div class="walkthrough-progress-fill" id="walkthrough-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Continue Control (Visible Only While Paused on a Hotspot Frame) -->
+  <button type="button" class="pause-continue-btn" id="pause-continue-btn">
+    <span>Continue</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+  </button>
+
+  <!-- Furniture Detail Pop-Up Window -->
+  <div class="modal-backdrop" id="product-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+    <div class="product-modal" id="product-modal">
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="modal-eyebrow">Curated Piece</div>
+      <h2 class="modal-product-name" id="modal-product-name"></h2>
+      <div class="modal-product-price" id="modal-product-price"></div>
+      <div class="modal-meta-list" id="modal-meta-list"></div>
+      <p class="modal-product-desc" id="modal-product-desc"></p>
+      <button type="button" class="modal-cart-btn" id="modal-cart-btn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Customer Sign Up / Log In Modal (Triggered When Guest Clicks Add to Cart / Checkout) -->
+  <div class="modal-backdrop auth-modal-backdrop" id="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="product-modal">
+      <button type="button" class="modal-close-btn" id="auth-close-btn" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h2 class="modal-product-name" id="auth-modal-title" style="margin-bottom:0.9rem;">Sign Up to Shop</h2>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn is-active" data-auth-tab="register">Sign Up</button>
+        <button type="button" class="auth-tab-btn" data-auth-tab="login">Log In</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form class="glass-form" id="auth-register-form">
+        <div class="glass-field">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" required placeholder="Alex Morgan" />
+        </div>
+        <div class="glass-field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required placeholder="alex@example.com" />
+        </div>
+        <div class="glass-row-2">
+          <div class="glass-field">
+            <label for="reg-phone">Phone</label>
+            <input type="tel" id="reg-phone" placeholder="+1 555 012 3456" />
+          </div>
+          <div class="glass-field">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="Min 6 chars" />
+          </div>
+        </div>
+        <div class="form-error" id="auth-reg-error" role="alert" aria-live="assertive"></div>
+        <button type="submit" class="modal-cart-btn">Create Account &amp; Continue</button>
+      </form>
+
+      <!-- Log In Form -->
+      <form class="glass-form" id="auth-login-form" style="display:none;">
+        <div class="glass-field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="alex@example.com" />
+        </div>
+        <div class="glass-field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Your password" />
+        </div>
+        <div class="form-error" id="auth-login-error" role="alert" aria-live="assertive"></div>
+        <button type="submit" class="modal-cart-btn">Log In &amp; Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- End-of-Floor Cart Review, Online Checkout & Order Confirmation Overlay -->
+  <div class="cart-review-overlay" id="cart-review-overlay" aria-label="Shopping Cart & Checkout">
+    <div class="cart-review-card is-wide">
+      <div class="cart-review-header">
+        <div>
+          <h2 class="cart-review-title" id="cart-overlay-title">Your Cart</h2>
+          <div class="cart-stepper" id="cart-stepper" aria-label="Checkout progress">
+            <span class="cart-step-pill is-active" data-step="review">01 Cart</span>
+            <span class="cart-step-sep" aria-hidden="true"></span>
+            <span class="cart-step-pill" data-step="checkout">02 Checkout</span>
+            <span class="cart-step-sep" aria-hidden="true"></span>
+            <span class="cart-step-pill" data-step="confirmed">03 Confirmed</span>
+          </div>
+        </div>
+        <span class="cart-review-count" id="cart-review-count">0 items</span>
+      </div>
+
+      <!-- STEP 1: Cart Items View -->
+      <div id="cart-step-review" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="cart-items-list" id="cart-items-list"></div>
+        <div class="cart-review-footer">
+          <div class="cart-total-row">
+            <span class="cart-total-label">Total</span>
+            <span class="cart-total-val" id="cart-total-val">$0</span>
+          </div>
+          <div class="cart-actions" id="cart-review-actions">
+            <button type="button" class="cart-btn cart-btn-primary" id="proceed-checkout-btn">Proceed to Checkout</button>
+            <a href="account.html" class="cart-btn cart-btn-secondary" id="cart-account-link">My Account</a>
+            <a href="index.html" class="cart-btn cart-btn-secondary">Back to Building</a>
+            <button type="button" class="cart-btn cart-btn-secondary" id="cart-replay-btn">Explore Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Delivery Address & Online Card Payment -->
+      <div id="cart-step-checkout" style="display:none;flex-direction:column;flex:1;min-height:0;">
+        <div class="checkout-scroll-body">
+          <!-- Delivery Address Block -->
+          <div class="checkout-block">
+            <div class="checkout-block-head">
+              <span class="checkout-block-title">1. Delivery Address</span>
+              <button type="button" class="checkout-mini-btn" id="toggle-add-address-btn">+ New Address</button>
+            </div>
+            <div class="selectable-list" id="checkout-address-list"></div>
+
+            <form class="glass-form inline-add-box" id="checkout-add-address-form" style="display:none;">
+              <div class="glass-row-2">
+                <div class="glass-field">
+                  <label for="addr-label">Label</label>
+                  <input type="text" id="addr-label" value="Home" required />
+                </div>
+                <div class="glass-field">
+                  <label for="addr-recipient">Recipient Name</label>
+                  <input type="text" id="addr-recipient" required placeholder="Alex Morgan" />
+                </div>
+              </div>
+              <div class="glass-row-2">
+                <div class="glass-field">
+                  <label for="addr-phone">Phone</label>
+                  <input type="tel" id="addr-phone" required placeholder="+1 555 012 3456" />
+                </div>
+                <div class="glass-field">
+                  <label for="addr-country">Country</label>
+                  <input type="text" id="addr-country" required placeholder="United States" />
+                </div>
+              </div>
+              <div class="glass-field">
+                <label for="addr-line1">Street Address</label>
+                <input type="text" id="addr-line1" required placeholder="742 Evergreen Ave, Apt 4B" />
+              </div>
+              <div class="glass-row-3">
+                <div class="glass-field">
+                  <label for="addr-city">City</label>
+                  <input type="text" id="addr-city" required placeholder="New York" />
+                </div>
+                <div class="glass-field">
+                  <label for="addr-state">State / Region</label>
+                  <input type="text" id="addr-state" placeholder="NY" />
+                </div>
+                <div class="glass-field">
+                  <label for="addr-postal">Postal Code</label>
+                  <input type="text" id="addr-postal" placeholder="10001" />
+                </div>
+              </div>
+              <div class="glass-field">
+                <label for="addr-notes">Delivery Notes (Optional)</label>
+                <input type="text" id="addr-notes" placeholder="Call on arrival, elevator access" />
+              </div>
+              <div class="form-error" id="addr-error" role="alert" aria-live="assertive"></div>
+              <button type="submit" class="modal-cart-btn">Save Delivery Address</button>
+            </form>
+          </div>
+
+          <!-- Payment Card Block -->
+          <div class="checkout-block">
+            <div class="checkout-block-head">
+              <span class="checkout-block-title">2. Online Payment Card</span>
+              <button type="button" class="checkout-mini-btn" id="toggle-add-card-btn">+ New Card</button>
+            </div>
+            <div class="selectable-list" id="checkout-card-list"></div>
+
+            <form class="glass-form inline-add-box" id="checkout-add-card-form" style="display:none;">
+              <div class="glass-field">
+                <label for="card-holder">Cardholder Name</label>
+                <input type="text" id="card-holder" required placeholder="Alex Morgan" />
+              </div>
+              <div class="glass-field">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" inputmode="numeric" required placeholder="4242 4242 4242 4242" />
+              </div>
+              <div class="glass-row-3">
+                <div class="glass-field">
+                  <label for="card-exp-month">Exp Month</label>
+                  <input type="number" id="card-exp-month" min="1" max="12" required placeholder="08" />
+                </div>
+                <div class="glass-field">
+                  <label for="card-exp-year">Exp Year</label>
+                  <input type="number" id="card-exp-year" min="2026" max="2045" required placeholder="2029" />
+                </div>
+                <div class="glass-field">
+                  <label for="card-cvv">CVV</label>
+                  <input type="password" id="card-cvv" inputmode="numeric" maxlength="4" required placeholder="123" />
+                </div>
+              </div>
+              <div class="form-error" id="card-error" role="alert" aria-live="assertive"></div>
+              <button type="submit" class="modal-cart-btn">Save Payment Card</button>
+            </form>
+          </div>
+
+          <div class="form-error" id="checkout-error" role="alert" aria-live="assertive"></div>
+        </div>
+
+        <div class="cart-review-footer">
+          <div class="cart-total-row">
+            <span class="cart-total-label">Order Total</span>
+            <span class="cart-total-val" id="checkout-total-val">$0</span>
+          </div>
+          <div class="cart-actions">
+            <button type="button" class="cart-btn cart-btn-secondary" id="checkout-back-btn">← Back to Cart</button>
+            <button type="button" class="cart-btn cart-btn-primary" id="place-order-btn">Pay &amp; Place Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Order Confirmed Receipt -->
+      <div id="cart-step-confirmed" style="display:none;flex-direction:column;gap:1.25rem;">
+        <div class="order-confirm-box">
+          <div class="order-confirm-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:2rem;font-weight:400;">Order Confirmed</h3>
+          <div class="order-confirm-num" id="confirm-order-number"></div>
+          <p id="confirm-order-summary" style="color:var(--ink-light-muted);font-size:0.9rem;max-width:440px;"></p>
+        </div>
+        <div class="cart-actions">
+          <a href="account.html" class="cart-btn cart-btn-primary">View Order History</a>
+          <a href="index.html" class="cart-btn cart-btn-secondary">Back to Building</a>
+          <button type="button" class="cart-btn cart-btn-secondary" id="confirm-replay-btn">Explore Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/site-shell.js"></script>
+  <script src="js/photo-gl.js"></script>
+  <script src="js/floor.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: furniture_store_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: furniture_user
+      POSTGRES_PASSWORD: furniture_pass
+      POSTGRES_DB: furniture_store
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U furniture_user -d furniture_store"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact &amp; Showrooms — Atelier Architectural Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-editorial">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="atelier-site-header"></div>
+
+  <main id="main-content" class="editorial-container">
+    <section class="editorial-hero">
+      <span class="editorial-eyebrow">Showrooms &amp; Bespoke Consultations</span>
+      <h1 class="editorial-title">Contact Atelier Studio</h1>
+      <p class="editorial-lead">
+        Speak with our architectural curators about custom upholstery, bulk hospitality orders, delivery scheduling, or accessibility assistance.
+      </p>
+    </section>
+
+    <section class="crm-split" aria-label="Studio locations and inquiry form">
+      <div class="admin-panel">
+        <span class="admin-section-title">Send a Studio Inquiry</span>
+        <form class="admin-form" id="sdg-feedback-form" style="border-top:none;padding-top:0;">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fb-name">Full Name</label>
+              <input type="text" id="fb-name" required minlength="2" maxlength="120" placeholder="Alex Morgan" />
+            </div>
+            <div class="field">
+              <label for="fb-email">Email Address</label>
+              <input type="email" id="fb-email" required placeholder="alex@example.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fb-category">Inquiry Topic</label>
+            <select id="fb-category" class="photo-nav-select" style="width:100%;min-width:0;">
+              <option value="furniture_inquiry">Furniture &amp; Custom Orders</option>
+              <option value="general">Showroom Appointment / General</option>
+              <option value="accessibility">OKU Accessibility Support</option>
+              <option value="low_bandwidth">Technical / Low-Bandwidth Support</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fb-subject">Subject</label>
+            <input type="text" id="fb-subject" required minlength="3" maxlength="160" placeholder="e.g. Custom dimensions for Travertine Coffee Table" />
+          </div>
+          <div class="field">
+            <label for="fb-message">Message</label>
+            <textarea id="fb-message" required minlength="10" maxlength="2000" placeholder="Share your room dimensions, preferred finish, or questions..."></textarea>
+          </div>
+          <div class="form-error-dark" id="fb-error" role="alert" aria-live="assertive"></div>
+          <div class="form-success-dark" id="fb-success" role="status" aria-live="polite"></div>
+          <button type="submit" class="admin-btn admin-btn-primary" id="fb-submit-btn">Send Inquiry</button>
+        </form>
+      </div>
+
+      <aside class="admin-panel" aria-label="Showroom details">
+        <span class="admin-section-title">Flagship Showrooms</span>
+        <div class="contact-studio-card">
+          <h2 class="editorial-card-title">Batu Pahat Architecture Gallery</h2>
+          <p class="editorial-body">18 Persiaran Senibina, Parit Raja, 86400 Batu Pahat, Johor</p>
+          <p class="admin-hint">Mon – Sat · 10:00 AM – 7:00 PM · Step-free wheelchair &amp; OKU access</p>
+        </div>
+        <div class="contact-studio-card">
+          <h2 class="editorial-card-title">Kuala Lumpur Design Pavilion</h2>
+          <p class="editorial-body">42 Jalan Telawi, Bangsar, 59100 Kuala Lumpur</p>
+          <p class="admin-hint">Daily · 10:00 AM – 8:00 PM · Private architectural consultations</p>
+        </div>
+        <div class="contact-studio-card">
+          <h2 class="editorial-card-title">Direct Concierge</h2>
+          <p class="editorial-body">studio@atelier-store.local · +60 7-453 7000</p>
+          <p class="admin-hint">Track any submitted inquiry anytime on our <a href="accessibility.html" style="text-decoration:underline;">Community Tracker</a>.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="atelier-site-footer"></div>
+  <script src="js/site-shell.js"></script>
+  <script src="js/accessibility.js"></script>
+</body>
+</html>

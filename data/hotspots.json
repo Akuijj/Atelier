@@ -1,0 +1,2164 @@
+{
+  "buildingOrder": [
+    "solstice-living",
+    "atelier-loft",
+    "vespera-residence",
+    "belvedere-showroom",
+    "2"
+  ],
+  "buildings": {
+    "solstice-living": {
+      "id": "solstice-living",
+      "name": "Solstice Living Pavilion",
+      "purpose": "Living Room",
+      "description": "Sunlit organic salons uniting sculptural linen sectionals, honed travertine, and warm European oak.",
+      "facadeStyle": "travertine_brass",
+      "displayOrder": 1,
+      "isPublished": true,
+      "floorCount": 3,
+      "floorIds": [
+        "solstice-f1",
+        "solstice-f2",
+        "solstice-f3"
+      ],
+      "previewThumbs": [
+        "floors/solstice_f3/thumbs/thumb_01.webp",
+        "floors/solstice_f2/thumbs/thumb_01.webp",
+        "floors/solstice_f1/thumbs/thumb_01.webp"
+      ]
+    },
+    "atelier-loft": {
+      "id": "atelier-loft",
+      "name": "Atelier Loft & Studio",
+      "purpose": "Loft & Editorial",
+      "description": "Expressive gallery lofts pairing full-grain cognac leather, terracotta upholstery, and mid-century walnut.",
+      "facadeStyle": "terracotta_plaster",
+      "displayOrder": 2,
+      "isPublished": true,
+      "floorCount": 3,
+      "floorIds": [
+        "atelier-f1",
+        "atelier-f2",
+        "atelier-f3"
+      ],
+      "previewThumbs": [
+        "floors/atelier_f3/thumbs/thumb_01.webp",
+        "floors/atelier_f2/thumbs/thumb_01.webp",
+        "floors/atelier_f1/thumbs/thumb_01.webp"
+      ]
+    },
+    "vespera-residence": {
+      "id": "vespera-residence",
+      "name": "Vespera Residence & Kitchens",
+      "purpose": "Kitchen & Residence",
+      "description": "Complete city residences spanning architectural kitchens, sunlit apartments, and serene bedroom suites.",
+      "facadeStyle": "concrete_timber",
+      "displayOrder": 3,
+      "isPublished": true,
+      "floorCount": 3,
+      "floorIds": [
+        "vespera-f1",
+        "vespera-f2",
+        "vespera-f3"
+      ],
+      "previewThumbs": [
+        "floors/vespera_f3/thumbs/thumb_01.webp",
+        "floors/vespera_f2/thumbs/thumb_01.webp",
+        "floors/vespera_f1/thumbs/thumb_01.webp"
+      ]
+    },
+    "belvedere-showroom": {
+      "id": "belvedere-showroom",
+      "name": "Belvedere Showroom & Terrace",
+      "purpose": "Hospitality & Workspace",
+      "description": "Flagship furniture showrooms, coffered grand salons, collaborative workspaces, and teak courtyard terraces.",
+      "facadeStyle": "charcoal_steel",
+      "displayOrder": 4,
+      "isPublished": true,
+      "floorCount": 3,
+      "floorIds": [
+        "belvedere-f1",
+        "belvedere-f2",
+        "belvedere-f3"
+      ],
+      "previewThumbs": [
+        "floors/belvedere_f3/thumbs/thumb_01.webp",
+        "floors/belvedere_f2/thumbs/thumb_01.webp",
+        "floors/belvedere_f1/thumbs/thumb_01.webp"
+      ]
+    },
+    "2": {
+      "id": "2",
+      "name": "desktop computer setup",
+      "purpose": "PC  setup",
+      "description": "RGB light, desktop computer setup",
+      "facadeStyle": "concrete_timber",
+      "displayOrder": 5,
+      "isPublished": true,
+      "floorCount": 2,
+      "floorIds": [
+        "2",
+        "3"
+      ],
+      "previewThumbs": [
+        "floors/floor_3/thumbs/thumb_01.webp",
+        "floors/floor_2/thumbs/thumb_02.webp"
+      ]
+    }
+  },
+  "floorOrder": [
+    "atelier-f1",
+    "belvedere-f1",
+    "solstice-f1",
+    "vespera-f1",
+    "atelier-f2",
+    "belvedere-f2",
+    "solstice-f2",
+    "vespera-f2",
+    "atelier-f3",
+    "belvedere-f3",
+    "solstice-f3",
+    "vespera-f3",
+    "2",
+    "3"
+  ],
+  "floors": {
+    "atelier-f1": {
+      "id": "atelier-f1",
+      "buildingId": "atelier-loft",
+      "buildingName": "Atelier Loft & Studio",
+      "facadeStyle": "terracotta_plaster",
+      "label": "Floor 01 · Cognac & Botanical Lofts",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "corridor_turn",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "architectural_flow",
+        "dwellMotion": "forward_dolly",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/atelier_f1/thumbs/thumb_01.webp",
+        "floors/atelier_f1/thumbs/thumb_02.webp",
+        "floors/atelier_f1/thumbs/thumb_03.webp",
+        "floors/atelier_f1/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "ate-f1-r1-chand",
+          "frame": 1,
+          "x": 50.0,
+          "y": 18.0,
+          "name": "Sputnik Brushed Brass Chandelier",
+          "price": 890,
+          "material": "Solid satin brass & frosted globe bulbs",
+          "dimensions": "110 × 110 × 62 cm",
+          "description": "Sculptural mid-century ceiling centerpiece casting warm ambient light.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f1-r1-sofa",
+          "frame": 1,
+          "x": 50.0,
+          "y": 68.0,
+          "name": "Saddle Cognac Leather 3-Seat Sofa",
+          "price": 3150,
+          "material": "Full-grain aniline Italian leather & oak",
+          "dimensions": "230 × 92 × 78 cm",
+          "description": "Supple cognac sofa developing a rich architectural patina over decades.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f1-r2-sofa",
+          "frame": 2,
+          "x": 42.0,
+          "y": 62.0,
+          "name": "Loft Distressed Leather Sofa",
+          "price": 2940,
+          "material": "Top-grain cognac hide & blackened steel",
+          "dimensions": "215 × 90 × 76 cm",
+          "description": "Brick-loft centerpiece sofa paired with a smoked glass steel table.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f1-r3-sofa",
+          "frame": 3,
+          "x": 50.0,
+          "y": 70.0,
+          "name": "Tufted Camel Gallery Sofa",
+          "price": 2790,
+          "material": "Matte cognac leather & solid walnut",
+          "dimensions": "220 × 94 × 78 cm",
+          "description": "Bold editorial sofa set against deep teal gallery walls.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f1-r4-otto",
+          "frame": 4,
+          "x": 86.0,
+          "y": 78.0,
+          "name": "Ochre Velvet Square Ottoman",
+          "price": 490,
+          "material": "Mustard performance velvet & walnut",
+          "dimensions": "64 × 64 × 42 cm",
+          "description": "Vibrant tailored footrest adding editorial warmth to loft lounges.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f1-r4-sofa",
+          "frame": 4,
+          "x": 52.0,
+          "y": 68.0,
+          "name": "Botanical Loft Cognac Sofa",
+          "price": 3240,
+          "material": "Vegetable-tanned leather & ash legs",
+          "dimensions": "235 × 95 × 80 cm",
+          "description": "Warm cognac centerpiece framed by botanical prints and natural greenery.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/atelier_f1/rooms",
+      "mobileRoomDir": "floors/atelier_f1/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.46,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.52,
+            0.6
+          ]
+        }
+      ]
+    },
+    "belvedere-f1": {
+      "id": "belvedere-f1",
+      "buildingId": "belvedere-showroom",
+      "buildingName": "Belvedere Showroom & Terrace",
+      "facadeStyle": "charcoal_steel",
+      "label": "Floor 01 · Design Flagship Showroom",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "steadicam_pan",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "snappy_editorial",
+        "dwellMotion": "lateral_pan",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/belvedere_f1/thumbs/thumb_01.webp",
+        "floors/belvedere_f1/thumbs/thumb_02.webp",
+        "floors/belvedere_f1/thumbs/thumb_03.webp",
+        "floors/belvedere_f1/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "bel-f1-r1-chair",
+          "frame": 1,
+          "x": 72.0,
+          "y": 72.0,
+          "name": "Sculptural Vermilion Lounge Chair",
+          "price": 1890,
+          "material": "Molded Italian terracotta leather & steel",
+          "dimensions": "84 × 80 × 76 cm",
+          "description": "Flagship showroom centerpiece sculpted for boutique hotel lobbies.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f1-r1-sofa",
+          "frame": 1,
+          "x": 24.0,
+          "y": 62.0,
+          "name": "Modular Saddle Leather Showroom Sofa",
+          "price": 4650,
+          "material": "Full-grain burnt-orange leather",
+          "dimensions": "320 × 105 × 76 cm",
+          "description": "Grand architectural seating system crafted for flagship hospitality spaces.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f1-r2-pouf",
+          "frame": 2,
+          "x": 46.0,
+          "y": 78.0,
+          "name": "Woven Terracotta & Sand Pouf Duo",
+          "price": 720,
+          "material": "Hand-loomed wool bouclé",
+          "dimensions": "72 × 72 × 36 cm",
+          "description": "Oversized architectural floor cushions softening sleek leather vignettes.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f1-r2-sofa",
+          "frame": 2,
+          "x": 64.0,
+          "y": 56.0,
+          "name": "Milano Burnt-Orange Chaise Sectional",
+          "price": 4890,
+          "material": "Supple aniline leather & blackened chrome",
+          "dimensions": "310 × 165 × 74 cm",
+          "description": "Contemporary Italian flagship sectional paired with woven organic poufs.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f1-r3-sect",
+          "frame": 3,
+          "x": 66.0,
+          "y": 68.0,
+          "name": "Espresso Executive Lounge Sectional",
+          "price": 3980,
+          "material": "Dark chocolate leather & walnut plinth",
+          "dimensions": "330 × 180 × 76 cm",
+          "description": "Expansive hospitality lounge sofa framed by illuminated architectural shelving.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f1-r4-sofa",
+          "frame": 4,
+          "x": 52.0,
+          "y": 62.0,
+          "name": "Graphite Drawing Room Twin Sofas",
+          "price": 3420,
+          "material": "Charcoal woven wool & espresso hardwood",
+          "dimensions": "230 × 94 × 80 cm",
+          "description": "Balanced formal seating flanked by floor-to-ceiling blackened bookcases.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/belvedere_f1/rooms",
+      "mobileRoomDir": "floors/belvedere_f1/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.52,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.52,
+            0.62
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        }
+      ]
+    },
+    "solstice-f1": {
+      "id": "solstice-f1",
+      "buildingId": "solstice-living",
+      "buildingName": "Solstice Living Pavilion",
+      "facadeStyle": "travertine_brass",
+      "label": "Floor 01 · Sunlit Organic Salons",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "portal_dolly",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "architectural_flow",
+        "dwellMotion": "forward_dolly",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/solstice_f1/thumbs/thumb_01.webp",
+        "floors/solstice_f1/thumbs/thumb_02.webp",
+        "floors/solstice_f1/thumbs/thumb_03.webp",
+        "floors/solstice_f1/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "sol-f1-r1-sofa",
+          "frame": 1,
+          "x": 24.0,
+          "y": 68.0,
+          "name": "Belgian Linen Deep Lounge Sofa",
+          "price": 3290,
+          "material": "Ivory washed flax linen & kiln-dried oak",
+          "dimensions": "245 × 102 × 78 cm",
+          "description": "Generous slipcovered salon sofa tailored for effortless daylight lounging.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r1-table",
+          "frame": 1,
+          "x": 43.0,
+          "y": 74.0,
+          "name": "Monolithic Travertine Block Coffee Table",
+          "price": 1680,
+          "material": "Honed natural Roman travertine",
+          "dimensions": "130 × 80 × 34 cm",
+          "description": "Architectural raw-edge stone plinth anchoring sunlit organic living rooms.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r2-drum",
+          "frame": 2,
+          "x": 50.0,
+          "y": 82.0,
+          "name": "Charcoal Cast-Iron Drum Coffee Table",
+          "price": 840,
+          "material": "Sand-cast blackened iron",
+          "dimensions": "78 × 78 × 36 cm",
+          "description": "Low monolithic center table grounding bright architectural salons.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r2-sofa",
+          "frame": 2,
+          "x": 52.0,
+          "y": 68.0,
+          "name": "Gallery Ivory Tailored Sofa",
+          "price": 2890,
+          "material": "Performance oat bouclé & solid maple",
+          "dimensions": "225 × 96 × 80 cm",
+          "description": "Crisp gallery silhouette balanced by twin sculptural ceramic table lamps.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r3-sect",
+          "frame": 3,
+          "x": 62.0,
+          "y": 67.0,
+          "name": "Dove Grey Chaise Sectional",
+          "price": 3650,
+          "material": "Woven stone linen & solid ash frame",
+          "dimensions": "295 × 165 × 78 cm",
+          "description": "Spacious L-shaped lounge sectional crafted for calm open-plan living.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r3-table",
+          "frame": 3,
+          "x": 45.0,
+          "y": 76.0,
+          "name": "Turned Walnut Round Coffee Table",
+          "price": 920,
+          "material": "Oiled European walnut",
+          "dimensions": "96 × 96 × 40 cm",
+          "description": "Warm circular timber table with slender architectural legs.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r4-chair",
+          "frame": 4,
+          "x": 24.0,
+          "y": 68.0,
+          "name": "Curved Ivory Bouclé Barrel Armchair",
+          "price": 1340,
+          "material": "Cream alpaca bouclé & birch plinth",
+          "dimensions": "82 × 84 × 74 cm",
+          "description": "Embracing reading armchair paired with woven ottoman and rattan mirrors.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f1-r4-sofa",
+          "frame": 4,
+          "x": 56.0,
+          "y": 68.0,
+          "name": "Scandinavian Tapered-Leg Sofa",
+          "price": 2450,
+          "material": "Natural oatmeal weave & white oak",
+          "dimensions": "210 × 90 × 76 cm",
+          "description": "Airy Nordic living room sofa elevated on tapered solid oak legs.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/solstice_f1/rooms",
+      "mobileRoomDir": "floors/solstice_f1/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.54,
+            0.56
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        }
+      ]
+    },
+    "vespera-f1": {
+      "id": "vespera-f1",
+      "buildingId": "vespera-residence",
+      "buildingName": "Vespera Residence & Kitchens",
+      "facadeStyle": "concrete_timber",
+      "label": "Floor 01 · Open-Plan Kitchens & Dining",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "doorway_iris",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "architectural_flow",
+        "dwellMotion": "forward_dolly",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/vespera_f1/thumbs/thumb_01.webp",
+        "floors/vespera_f1/thumbs/thumb_02.webp",
+        "floors/vespera_f1/thumbs/thumb_03.webp",
+        "floors/vespera_f1/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "ves-f1-r1-nest",
+          "frame": 1,
+          "x": 45.0,
+          "y": 78.0,
+          "name": "Smoked Glass Nesting Coffee Tables",
+          "price": 780,
+          "material": "Tempered bronze glass & matte steel",
+          "dimensions": "85 × 85 × 40 cm",
+          "description": "Dual-height circular nesting tables for flexible city entertaining.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f1-r1-sofa",
+          "frame": 1,
+          "x": 68.0,
+          "y": 66.0,
+          "name": "Mist Linen Open-Plan Sectional",
+          "price": 3120,
+          "material": "Performance mist linen & blackened oak",
+          "dimensions": "260 × 155 × 78 cm",
+          "description": "Tailored urban sofa bridging bright open kitchens and sunset views.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f1-r2-island",
+          "frame": 2,
+          "x": 34.0,
+          "y": 56.0,
+          "name": "Monolithic Sandstone Kitchen Island",
+          "price": 6400,
+          "material": "Honed limestone & rift-cut oak",
+          "dimensions": "290 × 110 × 92 cm",
+          "description": "Architectural waterfall island illuminated by warm concealed cove light.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f1-r2-sofa",
+          "frame": 2,
+          "x": 56.0,
+          "y": 76.0,
+          "name": "Evening Taupe Modular Sectional",
+          "price": 3790,
+          "material": "Warm mushroom wool & low timber plinth",
+          "dimensions": "285 × 115 × 72 cm",
+          "description": "Deep evening lounge sofa facing open culinary and dining spaces.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f1-r3-sofa",
+          "frame": 3,
+          "x": 46.0,
+          "y": 68.0,
+          "name": "Warm Sand City Apartment Sofa",
+          "price": 2590,
+          "material": "Textured sand weave & walnut trim",
+          "dimensions": "215 × 90 × 80 cm",
+          "description": "Refined urban residence sofa paired with a dark walnut block coffee table.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f1-r4-dining",
+          "frame": 4,
+          "x": 62.0,
+          "y": 78.0,
+          "name": "Carrara Marble Galley Dining Table",
+          "price": 1490,
+          "material": "Honed Carrara marble & white lacquered steel",
+          "dimensions": "140 × 80 × 75 cm",
+          "description": "Compact architectural dining table designed for skyline city kitchens.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/vespera_f1/rooms",
+      "mobileRoomDir": "floors/vespera_f1/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.52,
+            0.58
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.46,
+            0.56
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.48,
+            0.58
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.48,
+            0.54
+          ]
+        }
+      ]
+    },
+    "atelier-f2": {
+      "id": "atelier-f2",
+      "buildingId": "atelier-loft",
+      "buildingName": "Atelier Loft & Studio",
+      "facadeStyle": "terracotta_plaster",
+      "label": "Floor 02 · Mid-Century & Color Salons",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "fluted_glass",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "snappy_editorial",
+        "dwellMotion": "lateral_pan",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/atelier_f2/thumbs/thumb_01.webp",
+        "floors/atelier_f2/thumbs/thumb_02.webp",
+        "floors/atelier_f2/thumbs/thumb_03.webp",
+        "floors/atelier_f2/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "ate-f2-r1-chair",
+          "frame": 1,
+          "x": 86.0,
+          "y": 72.0,
+          "name": "Sculpted Snow Bouclé Club Chair",
+          "price": 1260,
+          "material": "Heavyweight ivory bouclé & solid oak",
+          "dimensions": "84 × 82 × 74 cm",
+          "description": "Textured architectural club chair balancing bold gallery color palettes.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f2-r1-sect",
+          "frame": 1,
+          "x": 46.0,
+          "y": 72.0,
+          "name": "Terracotta Velvet Modular Sectional",
+          "price": 3580,
+          "material": "Burnt-sienna cotton velvet & beech",
+          "dimensions": "265 × 160 × 76 cm",
+          "description": "Statement terracotta lounge sectional anchoring sage-green studio lofts.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f2-r2-chairs",
+          "frame": 2,
+          "x": 22.0,
+          "y": 74.0,
+          "name": "Olive Velvet Mid-Century Armchair Pair",
+          "price": 1980,
+          "material": "Moss velvet & dark stained walnut",
+          "dimensions": "78 × 82 × 80 cm",
+          "description": "Tailored deep-olive accent chairs pairing effortlessly with brass glass tables.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f2-r2-table",
+          "frame": 2,
+          "x": 48.0,
+          "y": 78.0,
+          "name": "Brushed Brass & Glass Coffee Table",
+          "price": 890,
+          "material": "Satin brass frame & 12mm clear glass",
+          "dimensions": "125 × 70 × 42 cm",
+          "description": "Airy geometric centerpiece preserving open-plan visual flow.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f2-r3-sofa",
+          "frame": 3,
+          "x": 52.0,
+          "y": 68.0,
+          "name": "Sunlit Cognac Atelier 2-Seat Sofa",
+          "price": 2890,
+          "material": "Full-grain saddle leather & matte steel",
+          "dimensions": "195 × 88 × 74 cm",
+          "description": "Razor-crisp architectural silhouette elevated on slim blackened steel legs.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f2-r4-love",
+          "frame": 4,
+          "x": 65.0,
+          "y": 58.0,
+          "name": "Warm Suede Modular Loveseat",
+          "price": 2350,
+          "material": "Brushed taupe nubuck & powder-coated steel",
+          "dimensions": "185 × 96 × 78 cm",
+          "description": "Plush modular two-seater designed for flexible studio living.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/atelier_f2/rooms",
+      "mobileRoomDir": "floors/atelier_f2/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.48,
+            0.58
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.5,
+            0.62
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.62,
+            0.56
+          ]
+        }
+      ]
+    },
+    "belvedere-f2": {
+      "id": "belvedere-f2",
+      "buildingId": "belvedere-showroom",
+      "buildingName": "Belvedere Showroom & Terrace",
+      "facadeStyle": "charcoal_steel",
+      "label": "Floor 02 · Grand Salons & City Views",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "horizon_glide",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "cinema_dolly",
+        "dwellMotion": "crane_arc",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/belvedere_f2/thumbs/thumb_01.webp",
+        "floors/belvedere_f2/thumbs/thumb_02.webp",
+        "floors/belvedere_f2/thumbs/thumb_03.webp",
+        "floors/belvedere_f2/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "bel-f2-r1-bench",
+          "frame": 1,
+          "x": 46.0,
+          "y": 74.0,
+          "name": "Polished Chrome & Linen Salon Bench",
+          "price": 1340,
+          "material": "Mirror-polished steel & dove linen",
+          "dimensions": "160 × 54 × 46 cm",
+          "description": "Refined center bench beneath classic coffered ceilings and marble hearth.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f2-r1-chair",
+          "frame": 1,
+          "x": 76.0,
+          "y": 68.0,
+          "name": "Architectural Ivory Club Armchair",
+          "price": 1680,
+          "material": "Structured pearl linen & walnut feet",
+          "dimensions": "86 × 88 × 82 cm",
+          "description": "Crisp formal salon chair tailored for luxury townhouse living rooms.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f2-r2-dining",
+          "frame": 2,
+          "x": 46.0,
+          "y": 60.0,
+          "name": "Round Glass & Molded-Shell Dining Set",
+          "price": 1620,
+          "material": "Tempered glass, chrome & matte black shell",
+          "dimensions": "115 × 115 × 74 cm",
+          "description": "Bright modern café-style dining ensemble for sunlit open-plan spaces.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f2-r3-sofa",
+          "frame": 3,
+          "x": 50.0,
+          "y": 68.0,
+          "name": "Button-Tufted Dove Grey Classic Sofa",
+          "price": 2490,
+          "material": "Tailored grey linen & turned oak legs",
+          "dimensions": "225 × 92 × 84 cm",
+          "description": "Timeless bay-window sofa accented with crisp turquoise cushions.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f2-r4-chair",
+          "frame": 4,
+          "x": 24.0,
+          "y": 68.0,
+          "name": "Skyline Plum Velvet Lounge Armchair",
+          "price": 1590,
+          "material": "Deep aubergine velvet & dark walnut",
+          "dimensions": "78 × 82 × 84 cm",
+          "description": "Panoramic river-view reading chair overlooking iconic city bridges.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/belvedere_f2/rooms",
+      "mobileRoomDir": "floors/belvedere_f2/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.5,
+            0.62
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.46,
+            0.56
+          ]
+        }
+      ]
+    },
+    "solstice-f2": {
+      "id": "solstice-f2",
+      "buildingId": "solstice-living",
+      "buildingName": "Solstice Living Pavilion",
+      "facadeStyle": "travertine_brass",
+      "label": "Floor 02 · Contemporary Open Living",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "spatial_depth",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "gallery_calm",
+        "dwellMotion": "crane_arc",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/solstice_f2/thumbs/thumb_01.webp",
+        "floors/solstice_f2/thumbs/thumb_02.webp",
+        "floors/solstice_f2/thumbs/thumb_03.webp",
+        "floors/solstice_f2/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "sol-f2-r1-pouf",
+          "frame": 1,
+          "x": 51.0,
+          "y": 82.0,
+          "name": "Ribbed Slate Velvet Ottoman",
+          "price": 580,
+          "material": "Channel-tufted cotton velvet",
+          "dimensions": "58 × 58 × 42 cm",
+          "description": "Sculptural blue-slate accent pouf adding depth to neutral interiors.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f2-r1-sofa",
+          "frame": 1,
+          "x": 72.0,
+          "y": 68.0,
+          "name": "Architectural Limestone Corner Sofa",
+          "price": 4120,
+          "material": "Sandstone Italian linen & brushed steel",
+          "dimensions": "310 × 105 × 74 cm",
+          "description": "Low-profile salon sofa framing floor-to-ceiling garden views.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f2-r2-sofa",
+          "frame": 2,
+          "x": 50.0,
+          "y": 65.0,
+          "name": "Cloud Down-Filled Linen Sofa",
+          "price": 3480,
+          "material": "Feather-down cushions & unbleached linen",
+          "dimensions": "250 × 108 × 80 cm",
+          "description": "Sink-in cloud silhouette facing warm floor-to-ceiling oak millwork.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f2-r2-table",
+          "frame": 2,
+          "x": 50.0,
+          "y": 82.0,
+          "name": "Solid Teak Plinth Coffee Table",
+          "price": 1590,
+          "material": "Reclaimed solid Burmese teak",
+          "dimensions": "150 × 90 × 34 cm",
+          "description": "Wide architectural timber slab table for open-plan living spaces.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f2-r3-sect",
+          "frame": 3,
+          "x": 44.0,
+          "y": 74.0,
+          "name": "Waterfront Sculptural Modular Sofa",
+          "price": 4490,
+          "material": "Warm chalk bouclé & recessed timber base",
+          "dimensions": "320 × 150 × 72 cm",
+          "description": "Fluid organic modular sofa designed for tranquil lakeside residences.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f2-r4-curved",
+          "frame": 4,
+          "x": 42.0,
+          "y": 68.0,
+          "name": "Grand Curved Ivory Lounge Sectional",
+          "price": 5200,
+          "material": "Brushed ivory wool blend & solid beech",
+          "dimensions": "360 × 140 × 78 cm",
+          "description": "Sweeping conversation crescent sofa under recessed architectural coves.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/solstice_f2/rooms",
+      "mobileRoomDir": "floors/solstice_f2/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.48,
+            0.56
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.46,
+            0.58
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.48,
+            0.6
+          ]
+        }
+      ]
+    },
+    "vespera-f2": {
+      "id": "vespera-f2",
+      "buildingId": "vespera-residence",
+      "buildingName": "Vespera Residence & Kitchens",
+      "facadeStyle": "concrete_timber",
+      "label": "Floor 02 · Urban Apartments & Suites",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "partition_wipe",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "cinema_dolly",
+        "dwellMotion": "lateral_pan",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/vespera_f2/thumbs/thumb_01.webp",
+        "floors/vespera_f2/thumbs/thumb_02.webp",
+        "floors/vespera_f2/thumbs/thumb_03.webp",
+        "floors/vespera_f2/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "ves-f2-r1-chair",
+          "frame": 1,
+          "x": 56.0,
+          "y": 62.0,
+          "name": "Crimson Wool Accent Lounge Chair",
+          "price": 860,
+          "material": "Rich carmine wool felt & beech legs",
+          "dimensions": "74 × 76 × 78 cm",
+          "description": "Playful architectural color accent anchoring bright studio flats.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f2-r1-table",
+          "frame": 1,
+          "x": 24.0,
+          "y": 74.0,
+          "name": "European Oak Studio Dining Table",
+          "price": 1280,
+          "material": "Solid natural oak & matte clear coat",
+          "dimensions": "150 × 85 × 75 cm",
+          "description": "Clean-lined apartment dining table paired with sculptural acrylic chairs.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f2-r2-chair",
+          "frame": 2,
+          "x": 80.0,
+          "y": 72.0,
+          "name": "Peacock Teal Tufted Club Chair",
+          "price": 1190,
+          "material": "Deep teal linen blend & dark espresso legs",
+          "dimensions": "82 × 84 × 86 cm",
+          "description": "Statement corner reading chair overlooking panoramic cityscape windows.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f2-r2-table",
+          "frame": 2,
+          "x": 52.0,
+          "y": 74.0,
+          "name": "Industrial Elm & Steel Coffee Table",
+          "price": 740,
+          "material": "Brushed elm veneer & powder-coated iron",
+          "dimensions": "120 × 65 × 44 cm",
+          "description": "Architectural open-frame coffee table suited for bright residences.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f2-r3-sofa",
+          "frame": 3,
+          "x": 28.0,
+          "y": 74.0,
+          "name": "Warm Oat Balcony Corner Sofa",
+          "price": 2740,
+          "material": "Woven oat chenille & solid ash",
+          "dimensions": "245 × 150 × 78 cm",
+          "description": "Inviting L-shaped apartment sofa framing sunlit high-rise balcony doors.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f2-r4-sofa",
+          "frame": 4,
+          "x": 62.0,
+          "y": 62.0,
+          "name": "Nordic Tufted Chalk Lounge Sofa",
+          "price": 2180,
+          "material": "Soft ivory twill & solid beech legs",
+          "dimensions": "205 × 88 × 78 cm",
+          "description": "Minimalist Scandinavian sofa paired with a modular white media table.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/vespera_f2/rooms",
+      "mobileRoomDir": "floors/vespera_f2/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.52,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.46,
+            0.6
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.54,
+            0.6
+          ]
+        }
+      ]
+    },
+    "atelier-f3": {
+      "id": "atelier-f3",
+      "buildingId": "atelier-loft",
+      "buildingName": "Atelier Loft & Studio",
+      "facadeStyle": "terracotta_plaster",
+      "label": "Floor 03 · Modernist & Gallery Studies",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "louver_sweep",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "gallery_calm",
+        "dwellMotion": "crane_arc",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/atelier_f3/thumbs/thumb_01.webp",
+        "floors/atelier_f3/thumbs/thumb_02.webp",
+        "floors/atelier_f3/thumbs/thumb_03.webp",
+        "floors/atelier_f3/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "ate-f3-r1-chair",
+          "frame": 1,
+          "x": 34.0,
+          "y": 66.0,
+          "name": "Tufted Slate Wingback & Ottoman",
+          "price": 1740,
+          "material": "Charcoal wool tweed & blackened oak",
+          "dimensions": "82 × 88 × 102 cm",
+          "description": "High-back acoustic reading chair sculpted for moody architectural niches.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f3-r1-lamp",
+          "frame": 1,
+          "x": 88.0,
+          "y": 48.0,
+          "name": "Minimalist Linear Brass Floor Lamp",
+          "price": 760,
+          "material": "Brushed solid brass & warm LED bar",
+          "dimensions": "42 × 28 × 168 cm",
+          "description": "Architectural T-bar reading lamp casting warm directional light.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f3-r2-sofa",
+          "frame": 2,
+          "x": 36.0,
+          "y": 58.0,
+          "name": "Sage Linen Low-Profile Sofa",
+          "price": 2680,
+          "material": "Washed sage linen & smoked oak",
+          "dimensions": "225 × 95 × 76 cm",
+          "description": "Relaxed organic green sofa paired with a sculpted solid walnut coffee table.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f3-r2-table",
+          "frame": 2,
+          "x": 58.0,
+          "y": 78.0,
+          "name": "Mid-Century Sculpted Walnut Table",
+          "price": 890,
+          "material": "Solid American black walnut",
+          "dimensions": "115 × 62 × 40 cm",
+          "description": "Organic oval timber table with splayed architectural legs.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f3-r3-chair",
+          "frame": 3,
+          "x": 30.0,
+          "y": 74.0,
+          "name": "Molded Bentwood Plywood Lounge Chair",
+          "price": 940,
+          "material": "Steam-bent walnut veneer plywood",
+          "dimensions": "66 × 72 × 76 cm",
+          "description": "Iconic modernist reading chair crafted for sunlit botanical corners.",
+          "stockQty": 18
+        },
+        {
+          "id": "ate-f3-r4-shelf",
+          "frame": 4,
+          "x": 48.0,
+          "y": 66.0,
+          "name": "Floating Walnut & White Media System",
+          "price": 2150,
+          "material": "Solid oiled walnut & matte lacquered MDF",
+          "dimensions": "240 × 36 × 160 cm",
+          "description": "Modular asymmetrical wall shelving and floating audio credenza.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/atelier_f3/rooms",
+      "mobileRoomDir": "floors/atelier_f3/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.42,
+            0.62
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.46,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.45,
+            0.62
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.5,
+            0.54
+          ]
+        }
+      ]
+    },
+    "belvedere-f3": {
+      "id": "belvedere-f3",
+      "buildingId": "belvedere-showroom",
+      "buildingName": "Belvedere Showroom & Terrace",
+      "facadeStyle": "charcoal_steel",
+      "label": "Floor 03 · Studio Workspaces & Courtyard",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "vertical_elevator",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "architectural_flow",
+        "dwellMotion": "forward_dolly",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/belvedere_f3/thumbs/thumb_01.webp",
+        "floors/belvedere_f3/thumbs/thumb_02.webp",
+        "floors/belvedere_f3/thumbs/thumb_03.webp",
+        "floors/belvedere_f3/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "bel-f3-r1-desk",
+          "frame": 1,
+          "x": 30.0,
+          "y": 68.0,
+          "name": "Architectural Trestle Studio Desk",
+          "price": 1240,
+          "material": "White-washed ash & matte white steel",
+          "dimensions": "165 × 76 × 75 cm",
+          "description": "Sunlit creative loft workstation designed for focused studio flow.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f3-r2-chair",
+          "frame": 2,
+          "x": 74.0,
+          "y": 74.0,
+          "name": "Mid-Century Oak & Charcoal Lounge Chair",
+          "price": 780,
+          "material": "Solid white oak & charcoal felt",
+          "dimensions": "70 × 74 × 78 cm",
+          "description": "Sculptural café and co-working chair with enveloping curved back.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f3-r2-sofa",
+          "frame": 2,
+          "x": 34.0,
+          "y": 56.0,
+          "name": "Industrial Brick-Loft Tufted Sofa",
+          "price": 2290,
+          "material": "Slate woven canvas & solid oak frame",
+          "dimensions": "215 × 90 × 78 cm",
+          "description": "Durable collaborative lounge sofa tailored for modern studio spaces.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f3-r3-lamp",
+          "frame": 3,
+          "x": 56.0,
+          "y": 28.0,
+          "name": "Oversized Architectural Black Arc Lamp",
+          "price": 1120,
+          "material": "Matte blackened steel & weighted marble",
+          "dimensions": "190 × 45 × 225 cm",
+          "description": "Dramatic studio floor lamp arching over glass-walled lounge zones.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f3-r4-chair",
+          "frame": 4,
+          "x": 22.0,
+          "y": 68.0,
+          "name": "Teak & Cream Outdoor Lounge Armchair",
+          "price": 1190,
+          "material": "Kiln-dried Burmese teak & Sunbrella fabric",
+          "dimensions": "82 × 84 × 76 cm",
+          "description": "Architectural patio armchair paired with hand-woven natural ottomans.",
+          "stockQty": 18
+        },
+        {
+          "id": "bel-f3-r4-sofa",
+          "frame": 4,
+          "x": 50.0,
+          "y": 62.0,
+          "name": "Solid Teak Outdoor Courtyard Sofa",
+          "price": 2680,
+          "material": "Grade-A natural teak & weatherproof linen",
+          "dimensions": "210 × 86 × 76 cm",
+          "description": "Sun-drenched terrace lounge sofa crafted for effortless indoor-outdoor living.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/belvedere_f3/rooms",
+      "mobileRoomDir": "floors/belvedere_f3/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.44,
+            0.56
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.48,
+            0.58
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.5,
+            0.62
+          ]
+        }
+      ]
+    },
+    "solstice-f3": {
+      "id": "solstice-f3",
+      "buildingId": "solstice-living",
+      "buildingName": "Solstice Living Pavilion",
+      "facadeStyle": "travertine_brass",
+      "label": "Floor 03 · Sculptural Minimalist Lounges",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "daylight_veil",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "cinema_dolly",
+        "dwellMotion": "lateral_pan",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/solstice_f3/thumbs/thumb_01.webp",
+        "floors/solstice_f3/thumbs/thumb_02.webp",
+        "floors/solstice_f3/thumbs/thumb_03.webp",
+        "floors/solstice_f3/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "sol-f3-r1-sofa",
+          "frame": 1,
+          "x": 50.0,
+          "y": 78.0,
+          "name": "Low Concrete-Loft Modular Sofa",
+          "price": 3890,
+          "material": "Stone heather wool & matte black steel",
+          "dimensions": "310 × 112 × 68 cm",
+          "description": "Ultra-low architectural modular seating facing full-height garden glass.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f3-r2-chair",
+          "frame": 2,
+          "x": 74.0,
+          "y": 74.0,
+          "name": "Monolith Carved Stone Accent Chair",
+          "price": 1640,
+          "material": "Cast mineral composite & linen pad",
+          "dimensions": "68 × 66 × 72 cm",
+          "description": "Gallery-grade sculptural lounge seat crafted as functional art.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f3-r2-table",
+          "frame": 2,
+          "x": 48.0,
+          "y": 74.0,
+          "name": "Sculptural Triple-Pillar Coffee Table",
+          "price": 1420,
+          "material": "Smoked travertine & dark stained ash",
+          "dimensions": "105 × 105 × 38 cm",
+          "description": "Brutalist-inspired pedestal coffee table with soft rounded geometry.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f3-r3-lamp",
+          "frame": 3,
+          "x": 62.0,
+          "y": 44.0,
+          "name": "Arched Satin Brass Floor Lamp",
+          "price": 980,
+          "material": "Solid brushed brass & travertine base",
+          "dimensions": "175 × 38 × 210 cm",
+          "description": "Sweeping architectural arc lamp illuminating double-height living rooms.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f3-r3-table",
+          "frame": 3,
+          "x": 51.0,
+          "y": 76.0,
+          "name": "Solid Oak Beam Coffee Table",
+          "price": 1290,
+          "material": "Quarter-sawn white oak",
+          "dimensions": "140 × 78 × 36 cm",
+          "description": "Warm architectural coffee table paired with saddle-leather ottomans.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f3-r4-chair",
+          "frame": 4,
+          "x": 24.0,
+          "y": 72.0,
+          "name": "Camel Mid-Century Accent Armchair",
+          "price": 1180,
+          "material": "Brushed camel suede & oiled walnut",
+          "dimensions": "76 × 80 × 82 cm",
+          "description": "Refined angled silhouette bringing warm contrast to minimalist corners.",
+          "stockQty": 18
+        },
+        {
+          "id": "sol-f3-r4-cred",
+          "frame": 4,
+          "x": 62.0,
+          "y": 74.0,
+          "name": "Matte Sand Architectural Credenza",
+          "price": 1860,
+          "material": "Lacquered birch & concealed push-latch",
+          "dimensions": "180 × 45 × 68 cm",
+          "description": "Minimalist monochrome sideboard blending seamlessly into warm plaster walls.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/solstice_f3/rooms",
+      "mobileRoomDir": "floors/solstice_f3/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.52,
+            0.58
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.6
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.5,
+            0.58
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.52,
+            0.62
+          ]
+        }
+      ]
+    },
+    "vespera-f3": {
+      "id": "vespera-f3",
+      "buildingId": "vespera-residence",
+      "buildingName": "Vespera Residence & Kitchens",
+      "facadeStyle": "concrete_timber",
+      "label": "Floor 03 · Private Bedrooms & Bath Suites",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "focus_pull",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "gallery_calm",
+        "dwellMotion": "still_crisp",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/vespera_f3/thumbs/thumb_01.webp",
+        "floors/vespera_f3/thumbs/thumb_02.webp",
+        "floors/vespera_f3/thumbs/thumb_03.webp",
+        "floors/vespera_f3/thumbs/thumb_04.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "ves-f3-r1-bed",
+          "frame": 1,
+          "x": 24.0,
+          "y": 68.0,
+          "name": "Relaxed Linen Platform Bed",
+          "price": 2290,
+          "material": "Stonewashed white linen & European oak",
+          "dimensions": "210 × 175 × 96 cm",
+          "description": "Tranquil minimalist bed dressed in crisp breathable natural bedding.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f3-r1-night",
+          "frame": 1,
+          "x": 66.0,
+          "y": 72.0,
+          "name": "Nordic White & Oak Bedside Nightstand",
+          "price": 540,
+          "material": "Matte white lacquer & solid oak drawer",
+          "dimensions": "52 × 40 × 58 cm",
+          "description": "Clean Scandinavian bedside table crowned with a warm Edison desk lamp.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f3-r2-bed",
+          "frame": 2,
+          "x": 30.0,
+          "y": 72.0,
+          "name": "Glass-Partition Studio Bed",
+          "price": 2450,
+          "material": "Solid pine plinth & organic cotton percale",
+          "dimensions": "208 × 165 × 84 cm",
+          "description": "Serene bedroom retreat separated from the sunlit study by sliding glass.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f3-r2-desk",
+          "frame": 2,
+          "x": 78.0,
+          "y": 74.0,
+          "name": "Minimalist Studio Desk & Wishbone Chair",
+          "price": 1380,
+          "material": "Matte white birch & steamed oak chair",
+          "dimensions": "130 × 60 × 75 cm",
+          "description": "Sun-filled window workstation tailored for modern urban apartments.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f3-r3-vanity",
+          "frame": 3,
+          "x": 72.0,
+          "y": 76.0,
+          "name": "Double-Sink Marble Bath Vanity",
+          "price": 3850,
+          "material": "Honed quartz top & white painted maple",
+          "dimensions": "220 × 56 × 86 cm",
+          "description": "Architectural master bath cabinetry leading directly into the suite.",
+          "stockQty": 18
+        },
+        {
+          "id": "ves-f3-r4-chair",
+          "frame": 4,
+          "x": 42.0,
+          "y": 68.0,
+          "name": "Sky-Blue Upholstered Reading Armchair",
+          "price": 920,
+          "material": "Powder-blue woven wool & natural ash",
+          "dimensions": "76 × 78 × 82 cm",
+          "description": "Crisp minimalist accent chair paired with a slender brass floor lamp.",
+          "stockQty": 18
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/vespera_f3/rooms",
+      "mobileRoomDir": "floors/vespera_f3/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.52,
+            0.56
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.42,
+            0.62
+          ]
+        }
+      ]
+    },
+    "2": {
+      "id": "2",
+      "buildingId": "2",
+      "buildingName": "desktop computer setup",
+      "facadeStyle": "concrete_timber",
+      "label": "Floor GAMING SETUP",
+      "mode": "photos",
+      "frameCount": 4,
+      "transitionStyle": "portal_dolly",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "architectural_flow",
+        "dwellMotion": "forward_dolly",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "thumbs": [
+        "floors/floor_2/thumbs/thumb_02.webp",
+        "floors/floor_2/thumbs/thumb_03.webp",
+        "floors/floor_2/thumbs/thumb_0c6ff896_01.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "f2-item-1797693379554",
+          "frame": 1,
+          "x": 68.3,
+          "y": 41.6,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693382543",
+          "frame": 1,
+          "x": 46.5,
+          "y": 5.9,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693389270",
+          "frame": 1,
+          "x": 45.8,
+          "y": 51.0,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693359247",
+          "frame": 2,
+          "x": 73.2,
+          "y": 81.2,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693362424",
+          "frame": 2,
+          "x": 10.1,
+          "y": 7.7,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693364044",
+          "frame": 2,
+          "x": 20.6,
+          "y": 83.7,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693367324",
+          "frame": 2,
+          "x": 61.8,
+          "y": 17.7,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693338744",
+          "frame": 3,
+          "x": 62.2,
+          "y": 72.0,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693341037",
+          "frame": 3,
+          "x": 27.0,
+          "y": 49.0,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693344508",
+          "frame": 3,
+          "x": 84.5,
+          "y": 22.3,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693346614",
+          "frame": 3,
+          "x": 19.9,
+          "y": 12.5,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693323966",
+          "frame": 4,
+          "x": 30.9,
+          "y": 74.0,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693326746",
+          "frame": 4,
+          "x": 84.1,
+          "y": 57.8,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f2-item-1797693334042",
+          "frame": 4,
+          "x": 85.5,
+          "y": 5.5,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/floor_2/rooms",
+      "mobileRoomDir": "floors/floor_2/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_02.webp",
+          "focal": [
+            0.46,
+            0.51
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_03.webp",
+          "focal": [
+            0.54,
+            0.52
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_04.webp",
+          "focal": [
+            0.48,
+            0.5
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_0c6ff896_01.webp",
+          "focal": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    "3": {
+      "id": "3",
+      "buildingId": "2",
+      "buildingName": "desktop computer setup",
+      "facadeStyle": "concrete_timber",
+      "label": "OFFICE setup Floor",
+      "mode": "photos",
+      "frameCount": 7,
+      "transitionStyle": "partition_wipe",
+      "transitionConfig": {
+        "intensity": "cinematic",
+        "motionFeel": "architectural_flow",
+        "dwellMotion": "forward_dolly",
+        "velocityReactive": true
+      },
+      "pauseFrames": [
+        1
+      ],
+      "thumbs": [
+        "floors/floor_3/thumbs/thumb_01.webp",
+        "floors/floor_3/thumbs/thumb_02.webp",
+        "floors/floor_3/thumbs/thumb_03.webp"
+      ],
+      "hotspots": [
+        {
+          "id": "f3-item-1797693492373",
+          "frame": 1,
+          "x": 62.7,
+          "y": 68.7,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        },
+        {
+          "id": "f3-item-1797693494529",
+          "frame": 1,
+          "x": 31.8,
+          "y": 64.3,
+          "name": "New Furniture Item",
+          "price": 450,
+          "material": "",
+          "dimensions": "",
+          "description": "",
+          "stockQty": 20
+        }
+      ],
+      "managed": true,
+      "roomDir": "floors/floor_3/rooms",
+      "mobileRoomDir": "floors/floor_3/rooms_mobile",
+      "rooms": [
+        {
+          "index": 1,
+          "filename": "room_01.webp",
+          "focal": [
+            0.54,
+            0.49
+          ]
+        },
+        {
+          "index": 2,
+          "filename": "room_02.webp",
+          "focal": [
+            0.46,
+            0.51
+          ]
+        },
+        {
+          "index": 3,
+          "filename": "room_03.webp",
+          "focal": [
+            0.54,
+            0.52
+          ]
+        },
+        {
+          "index": 4,
+          "filename": "room_04.webp",
+          "focal": [
+            0.48,
+            0.5
+          ]
+        },
+        {
+          "index": 5,
+          "filename": "room_05.webp",
+          "focal": [
+            0.52,
+            0.52
+          ]
+        },
+        {
+          "index": 6,
+          "filename": "room_06.webp",
+          "focal": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "index": 7,
+          "filename": "room_07.webp",
+          "focal": [
+            0.54,
+            0.49
+          ]
+        }
+      ]
+    }
+  }
+}

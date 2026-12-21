@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SDG 9.c &amp; Accessibility Hub — Atelier Architectural Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-editorial">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="atelier-site-header"></div>
+
+  <main id="main-content" class="editorial-container">
+    <section class="editorial-hero">
+      <span class="editorial-eyebrow">UN SDG 9 · Target 9.c — Inclusive Digital Infrastructure</span>
+      <h1 class="editorial-title">Accessibility &amp; Low-Bandwidth Hub</h1>
+      <p class="editorial-lead">
+        Atelier is engineered so everyone—including OKU (persons with disabilities) and visitors on slow rural mobile networks—can browse architectural interiors without heavy downloads or barriers.
+      </p>
+    </section>
+
+    <section class="editorial-grid-3" aria-label="Digital inclusion highlights">
+      <article class="admin-panel">
+        <span class="admin-section-title">01 · Low-Bandwidth Architecture</span>
+        <h2 class="editorial-card-title">Under 300 KB Storefront</h2>
+        <p class="editorial-body">
+          Built with 100% vanilla HTML, CSS, and JavaScript—zero heavy frameworks. All photos are served as compressed WebP (14 KB thumbnails and adaptive 120 KB mobile rooms), saving over 65% bandwidth on rural networks.
+        </p>
+      </article>
+      <article class="admin-panel">
+        <span class="admin-section-title">02 · OKU &amp; WCAG AA Design</span>
+        <h2 class="editorial-card-title">Keyboard &amp; Vision Friendly</h2>
+        <p class="editorial-body">
+          Full keyboard walkthrough (Arrow, Page, Space, Escape), high-contrast typography (18.7:1 primary ratio), visible focus rings, screen-reader landmarks, and automatic reduced-motion WebGL2 fallbacks.
+        </p>
+      </article>
+      <article class="admin-panel">
+        <span class="admin-section-title">03 · Persistent OKU Controls</span>
+        <h2 class="editorial-card-title">Customize Your View</h2>
+        <p class="editorial-body">
+          Adjust text scale, high-contrast mode, reduced motion, or text-first Lite Mode below or from the Accessibility button on any page. Preferences persist automatically.
+        </p>
+        <div class="inline-oku-actions">
+          <button type="button" class="admin-btn admin-btn-sm" data-oku-toggle="contrast" aria-pressed="false">High-Contrast</button>
+          <button type="button" class="admin-btn admin-btn-sm" data-oku-toggle="liteMode" aria-pressed="false">Lite Mode</button>
+          <button type="button" class="admin-btn admin-btn-sm" data-oku-scale="115" aria-pressed="false">Text 115%</button>
+          <button type="button" class="admin-btn admin-btn-sm" data-oku-scale="130" aria-pressed="false">Text 130%</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="crm-split" style="margin-top:1.75rem;" aria-label="Accessibility feedback and status tracker">
+      <!-- Public Feedback Submission Form -->
+      <div class="admin-panel">
+        <span class="admin-section-title">Report an Accessibility or Connectivity Issue</span>
+        <p class="admin-hint">
+          Found a screen-reader barrier, contrast issue, or slow page? Submit a public report below—no account required. You will receive an instant tracking code.
+        </p>
+        <form class="admin-form" id="sdg-feedback-form" style="border-top:none;padding-top:0;">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fb-name">Your Name</label>
+              <input type="text" id="fb-name" required minlength="2" maxlength="120" placeholder="Nurul Aina" />
+            </div>
+            <div class="field">
+              <label for="fb-email">Email Address</label>
+              <input type="email" id="fb-email" required placeholder="aina@example.org" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fb-category">Category</label>
+              <select id="fb-category" class="photo-nav-select" style="width:100%;min-width:0;">
+                <option value="accessibility">OKU / Accessibility Barrier</option>
+                <option value="low_bandwidth">Low-Bandwidth / Rural Speed</option>
+                <option value="furniture_inquiry">Furniture &amp; Store Inquiry</option>
+                <option value="general">General Feedback</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fb-page">Affected Page (Optional)</label>
+              <input type="text" id="fb-page" placeholder="/floor.html or /catalog.html" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fb-subject">Subject</label>
+            <input type="text" id="fb-subject" required minlength="3" maxlength="160" placeholder="e.g. Keyboard navigation on room hotspots" />
+          </div>
+          <div class="field">
+            <label for="fb-message">Details</label>
+            <textarea id="fb-message" required minlength="10" maxlength="2000" placeholder="Describe the accessibility or connectivity improvement you need..."></textarea>
+          </div>
+          <div class="form-error-dark" id="fb-error" role="alert" aria-live="assertive"></div>
+          <div class="form-success-dark" id="fb-success" role="status" aria-live="polite"></div>
+          <button type="submit" class="admin-btn admin-btn-primary" id="fb-submit-btn">Submit Report &amp; Get Tracking Code</button>
+        </form>
+      </div>
+
+      <!-- Live Public Tracking Board -->
+      <div class="admin-panel">
+        <div class="admin-modal-header">
+          <span class="admin-section-title">Community Issue Tracker</span>
+          <div style="display:flex;gap:0.45rem;align-items:center;">
+            <input type="search" id="fb-track-input" class="floor-label-input" style="width:155px;" placeholder="Code (e.g. AT-9001)" aria-label="Lookup tracking code" />
+            <button type="button" class="admin-btn admin-btn-sm" id="fb-track-btn">Track</button>
+          </div>
+        </div>
+        <div id="fb-public-list" class="feedback-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="atelier-site-footer"></div>
+  <script src="js/site-shell.js"></script>
+  <script src="js/accessibility.js"></script>
+</body>
+</html>

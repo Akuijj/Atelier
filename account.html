@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>My Account — Interactive Furniture Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-account">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="admin-topbar">
+    <div class="admin-title-group">
+      <a href="index.html" class="atelier-brand-lockup" aria-label="Atelier Storefront">
+        <span class="atelier-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </span>
+        <h1 class="admin-title">My Account</h1>
+      </a>
+      <span class="admin-subtitle" id="account-user-email">Customer Portal</span>
+    </div>
+    <nav class="admin-topbar-actions" aria-label="Primary navigation">
+      <a href="index.html" class="admin-btn">Buildings</a>
+      <a href="catalog.html" class="admin-btn">Catalog</a>
+      <a href="accessibility.html" class="admin-btn">Accessibility</a>
+      <a href="contact.html" class="admin-btn">Contact</a>
+      <button type="button" class="admin-btn" id="account-logout-btn" style="display:none;">Log Out</button>
+    </nav>
+  </header>
+
+  <div id="main-content"></div>
+
+  <!-- Guest Auth Screen -->
+  <main id="account-guest-view" style="display:none;">
+    <div class="account-auth-wrap">
+      <div class="admin-nav-tabs" style="margin-bottom:1.25rem;">
+        <button type="button" class="admin-nav-tab is-active" data-acc-auth="login" style="flex:1;">Log In</button>
+        <button type="button" class="admin-nav-tab" data-acc-auth="register" style="flex:1;">Sign Up</button>
+      </div>
+
+      <form class="admin-form" id="acc-login-form" style="border-top:none;padding-top:0;">
+        <div class="field">
+          <label for="acc-login-email">Email</label>
+          <input type="email" id="acc-login-email" required />
+        </div>
+        <div class="field">
+          <label for="acc-login-password">Password</label>
+          <input type="password" id="acc-login-password" required />
+        </div>
+        <div class="form-error-dark" id="acc-login-error" role="alert" aria-live="assertive"></div>
+        <button type="submit" class="admin-btn admin-btn-primary">Log In</button>
+      </form>
+
+      <form class="admin-form" id="acc-reg-form" style="display:none;border-top:none;padding-top:0;">
+        <div class="field">
+          <label for="acc-reg-name">Full Name</label>
+          <input type="text" id="acc-reg-name" required />
+        </div>
+        <div class="field">
+          <label for="acc-reg-email">Email</label>
+          <input type="email" id="acc-reg-email" required />
+        </div>
+        <div class="field">
+          <label for="acc-reg-phone">Phone</label>
+          <input type="tel" id="acc-reg-phone" />
+        </div>
+        <div class="field">
+          <label for="acc-reg-password">Password (min 6 chars)</label>
+          <input type="password" id="acc-reg-password" required minlength="6" />
+        </div>
+        <div class="form-error-dark" id="acc-reg-error" role="alert" aria-live="assertive"></div>
+        <button type="submit" class="admin-btn admin-btn-primary">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Signed-In Customer Dashboard -->
+  <main class="account-container" id="account-main-view" style="display:none;">
+    <!-- Order History -->
+    <section class="admin-panel">
+      <span class="admin-section-title">Order History</span>
+      <div id="account-orders-list"></div>
+    </section>
+
+    <div class="account-grid-2">
+      <!-- Saved Delivery Addresses -->
+      <section class="admin-panel">
+        <div class="admin-modal-header">
+          <span class="admin-section-title">Delivery Addresses</span>
+          <button type="button" class="admin-btn admin-btn-sm" id="acc-toggle-addr-btn">+ Add Address</button>
+        </div>
+        <div id="account-addresses-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+
+        <form class="admin-form" id="acc-addr-form" style="display:none;">
+          <div class="form-grid-2">
+            <div class="field"><label for="a-label">Label</label><input id="a-label" value="Home" required /></div>
+            <div class="field"><label for="a-recipient">Recipient</label><input id="a-recipient" required /></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field"><label for="a-phone">Phone</label><input id="a-phone" required /></div>
+            <div class="field"><label for="a-country">Country</label><input id="a-country" required /></div>
+          </div>
+          <div class="field"><label for="a-line1">Street Address</label><input id="a-line1" required /></div>
+          <div class="form-grid-2">
+            <div class="field"><label for="a-city">City</label><input id="a-city" required /></div>
+            <div class="field"><label for="a-postal">Postal Code</label><input id="a-postal" /></div>
+          </div>
+          <div class="form-error-dark" id="a-error" role="alert" aria-live="assertive"></div>
+          <button type="submit" class="admin-btn admin-btn-primary">Save Address</button>
+        </form>
+      </section>
+
+      <!-- Saved Payment Cards -->
+      <section class="admin-panel">
+        <div class="admin-modal-header">
+          <span class="admin-section-title">Saved Payment Cards</span>
+          <button type="button" class="admin-btn admin-btn-sm" id="acc-toggle-card-btn">+ Add Card</button>
+        </div>
+        <div id="account-cards-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+
+        <form class="admin-form" id="acc-card-form" style="display:none;">
+          <div class="field"><label for="c-holder">Cardholder Name</label><input id="c-holder" required /></div>
+          <div class="field"><label for="c-number">Card Number</label><input id="c-number" inputmode="numeric" required placeholder="4242 4242 4242 4242" /></div>
+          <div class="form-grid-2">
+            <div class="field"><label for="c-month">Exp Month</label><input type="number" id="c-month" min="1" max="12" required /></div>
+            <div class="field"><label for="c-year">Exp Year</label><input type="number" id="c-year" min="2026" max="2045" required /></div>
+          </div>
+          <div class="field"><label for="c-cvv">CVV</label><input type="password" id="c-cvv" maxlength="4" required /></div>
+          <div class="form-error-dark" id="c-error" role="alert" aria-live="assertive"></div>
+          <button type="submit" class="admin-btn admin-btn-primary">Save Card</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="atelier-site-footer"></div>
+  <script src="js/site-shell.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

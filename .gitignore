@@ -1,0 +1,25 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Raw unencoded staging assets & legacy prototypes (encoded WebPs live in floors/)
+images/
+floor_1/
+floor_2/
+Floor_3/
+floors/*/source/
+floors/*/tmp_append/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

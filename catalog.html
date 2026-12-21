@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Furniture Catalog — Atelier Architectural Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-editorial">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="atelier-site-header"></div>
+
+  <main id="main-content" class="editorial-container">
+    <section class="editorial-hero">
+      <span class="editorial-eyebrow">Low-Bandwidth &amp; Screen-Reader Directory</span>
+      <h1 class="editorial-title">Curated Furniture Catalog</h1>
+      <p class="editorial-lead">
+        Browse every piece across our architectural buildings in a fast, text-first directory. Ideal for quick comparisons, screen readers, and rural or low-bandwidth connections.
+      </p>
+    </section>
+
+    <section class="admin-panel catalog-toolbar" aria-label="Filter and sort furniture">
+      <div class="catalog-controls-grid">
+        <div class="field">
+          <label for="cat-search">Search Furniture</label>
+          <input type="search" id="cat-search" placeholder="Sofa, travertine, oak, lamp..." />
+        </div>
+        <div class="field">
+          <label for="cat-building">Building</label>
+          <select id="cat-building" class="photo-nav-select">
+            <option value="all">All Buildings</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cat-sort">Sort By</label>
+          <select id="cat-sort" class="photo-nav-select">
+            <option value="featured">Architectural Order</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog-meta-row">
+        <span class="admin-hint" id="cat-summary" role="status" aria-live="polite">Loading catalog...</span>
+        <span class="admin-hint" id="cat-cart-feedback" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section aria-label="Furniture items">
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <nav class="catalog-pagination" id="catalog-pagination" aria-label="Catalog pagination"></nav>
+    </section>
+  </main>
+
+  <div id="atelier-site-footer"></div>
+  <script src="js/site-shell.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

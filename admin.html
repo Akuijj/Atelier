@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Admin Control Panel — Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="page-admin">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Admin Sign-In Gate -->
+  <div class="admin-login-screen" id="admin-login-screen" style="display:none;">
+    <form class="admin-login-card" id="admin-login-form">
+      <div class="admin-login-brand">
+        <span class="atelier-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </span>
+        <span class="atelier-wordmark">ATELIER</span>
+      </div>
+      <div>
+        <h2 class="admin-title">Admin Sign In</h2>
+        <p class="admin-hint" style="margin-top:0.25rem;">Sign in with an administrator account to manage floors, sales, and customers.</p>
+      </div>
+      <div class="field">
+        <label for="admin-email">Admin Email</label>
+        <input type="email" id="admin-email" required placeholder="admin@store.local" />
+      </div>
+      <div class="field">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" required placeholder="Password" />
+      </div>
+      <div class="form-error-dark" id="admin-login-error" role="alert" aria-live="assertive"></div>
+      <button type="submit" class="admin-btn admin-btn-primary">Sign In to Admin Panel</button>
+      <a href="index.html" class="admin-hint" style="text-align:center;">← Back to Building</a>
+    </form>
+  </div>
+
+  <!-- Authenticated Admin App Shell -->
+  <div id="admin-app-shell" style="display:none;">
+    <header class="admin-topbar studio-topbar">
+      <div class="admin-title-group">
+        <a href="index.html" class="atelier-brand-lockup" aria-label="Atelier Storefront">
+          <span class="atelier-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          </span>
+          <h1 class="admin-title">Atelier Admin</h1>
+        </a>
+        <nav class="admin-nav-tabs" aria-label="Admin sections">
+          <button type="button" class="admin-nav-tab is-active" data-admin-view="floors">Floors &amp; Hotspots</button>
+          <button type="button" class="admin-nav-tab" data-admin-view="sales">Sales &amp; Orders</button>
+          <button type="button" class="admin-nav-tab" data-admin-view="customers">Customers</button>
+          <button type="button" class="admin-nav-tab" data-admin-view="feedback">SDG 9 Feedback</button>
+          <button type="button" class="admin-nav-tab" data-admin-view="admins">Admins</button>
+        </nav>
+      </div>
+      <div class="admin-topbar-actions">
+        <span class="admin-save-status" id="save-status">Loaded</span>
+        <a href="index.html" class="admin-btn admin-btn-sm" id="view-store-link">Storefront</a>
+        <button type="button" class="admin-btn admin-btn-sm" id="admin-logout-btn">Log Out</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Canvas-First Studio Workspace (Buildings, Floors & Hotspots) -->
+    <main class="admin-layout studio-layout" id="view-floors">
+      <div id="main-content" style="display:none;"></div>
+
+      <!-- PRIMARY COLUMN: Compact Context Bar + Room Canvas (Above the Fold) -->
+      <section class="admin-panel studio-canvas-panel">
+        <!-- Compact Single-Row Studio Context Bar -->
+        <div class="studio-context-bar">
+          <div class="studio-context-group">
+            <label for="building-select" class="sr-only">Active Building</label>
+            <select id="building-select" class="photo-nav-select studio-building-select" aria-label="Active Building"></select>
+            <span class="studio-count-chip" title="Total buildings"><span id="building-count-badge">1</span></span>
+            <input type="search" id="building-search-input" class="floor-label-input studio-search-mini" style="display:none;" placeholder="Filter..." aria-label="Filter buildings" />
+            <button type="button" class="admin-btn admin-btn-sm" id="open-create-building-btn" title="Create a new building">+ Building</button>
+          </div>
+          <div class="studio-context-actions">
+            <a href="floor.html?floor=1" target="_blank" rel="noopener" class="admin-btn admin-btn-sm" id="preview-floor-link">Preview ↗</a>
+            <button type="button" class="admin-btn admin-btn-sm admin-btn-primary" id="save-btn">Save</button>
+          </div>
+        </div>
+
+        <!-- Compact Floor Switcher Strip -->
+        <div class="studio-floor-strip" id="floor-manage-bar">
+          <div class="tab-group" id="floor-tabs"></div>
+          <button type="button" class="admin-btn admin-btn-sm" id="open-create-floor-btn">+ Floor</button>
+        </div>
+
+        <!-- Empty-Building Callout (Shown when a newly created building has 0 floors) -->
+        <div class="empty-building-box" id="empty-building-box" style="display:none;">
+          <p class="admin-hint">This building has no floors yet. It will appear on the public storefront as soon as you add its first floor.</p>
+          <button type="button" class="admin-btn admin-btn-primary" id="empty-add-floor-btn">+ Add First Floor</button>
+        </div>
+
+        <div id="floor-editor-body" style="display:flex;flex-direction:column;gap:0.9rem;">
+          <div class="studio-stage-head">
+            <span class="admin-hint" id="stage-mode-hint">Click on the room to place a hotspot · Drag any pin to reposition</span>
+          </div>
+
+          <div class="admin-stage-wrap" id="admin-stage">
+            <img src="" alt="Current floor frame preview" class="admin-stage-img" id="stage-img" />
+            <div class="admin-pins-layer" id="pins-layer"></div>
+          </div>
+
+          <div class="scrubber-controls">
+            <div class="scrubber-row">
+              <button type="button" class="admin-btn admin-btn-sm" id="prev-frame-btn" aria-label="Previous frame">−1</button>
+              <input type="range" id="frame-slider" min="1" max="96" value="1" aria-label="Frame scrubber" />
+              <button type="button" class="admin-btn admin-btn-sm" id="next-frame-btn" aria-label="Next frame">+1</button>
+              <span class="frame-readout" id="frame-readout">Frame 1 / 96</span>
+            </div>
+
+            <div class="pause-toggle-row">
+              <span class="admin-hint" id="pause-status-label">Scrolls smoothly past (click on frame to add a hotspot &amp; pause here)</span>
+              <div class="pause-chips" id="pause-chips" aria-label="Jump to hotspot frames"></div>
+            </div>
+          </div>
+
+          <!-- Floor Plan Room Images Manager (Photo Floors Only) -->
+          <div class="room-gallery-bar" id="room-gallery-bar" style="display:none;">
+            <div class="room-gallery-head">
+              <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+                <span class="photo-nav-label">Floor Plan Images (<span id="room-gallery-count">0</span>)</span>
+                <span class="admin-hint">Click to jump · Click × to remove</span>
+              </div>
+              <div>
+                <input type="file" id="add-floor-images-input" accept="image/*" multiple style="display:none;" />
+                <button type="button" class="admin-btn admin-btn-sm admin-btn-primary" id="add-floor-images-btn">+ Add Images</button>
+              </div>
+            </div>
+            <div class="room-gallery-grid" id="room-gallery-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT STUDIO INSPECTOR (Progressive Disclosure: Hotspots | Floor & Style | Building) -->
+      <aside class="admin-panel studio-inspector">
+        <div class="inspector-tabs" role="tablist" aria-label="Inspector sections">
+          <button type="button" class="inspector-tab is-active" role="tab" aria-selected="true" data-inspector-tab="hotspots">Hotspots</button>
+          <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-inspector-tab="floor">Floor &amp; Style</button>
+          <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-inspector-tab="building">Building</button>
+        </div>
+
+        <!-- INSPECTOR TAB 1: Furniture Hotspots -->
+        <div class="inspector-pane is-active" id="inspector-pane-hotspots" role="tabpanel">
+          <span class="admin-section-title" id="frame-hotspots-heading">Hotspots on Frame 1</span>
+          <div class="hotspot-list" id="hotspot-list"></div>
+
+          <form class="admin-form" id="hotspot-form" style="display: none;">
+            <span class="admin-section-title">Furniture Item Details</span>
+
+            <div class="field">
+              <label for="field-name">Furniture Name</label>
+              <input type="text" id="field-name" required placeholder="e.g. White Oak Lounge Sofa" />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="field-price">Price ($)</label>
+                <input type="number" id="field-price" min="0" step="1" required placeholder="1250" />
+              </div>
+              <div class="field">
+                <label for="field-stock">Stock Qty</label>
+                <input type="number" id="field-stock" min="0" step="1" placeholder="20" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="field-dimensions">Dimensions</label>
+                <input type="text" id="field-dimensions" placeholder="220 × 95 × 80 cm" />
+              </div>
+              <div class="field">
+                <label for="field-material">Material / Finish</label>
+                <input type="text" id="field-material" placeholder="Solid white oak &amp; linen" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="field-description">Description</label>
+              <textarea id="field-description" placeholder="Brief description shown in the product pop-up..."></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="field-x">Position X (%)</label>
+                <input type="number" id="field-x" min="0" max="100" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="field-y">Position Y (%)</label>
+                <input type="number" id="field-y" min="0" max="100" step="0.1" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="admin-btn admin-btn-sm admin-btn-danger" id="delete-hotspot-btn">Delete</button>
+              <button type="submit" class="admin-btn admin-btn-sm admin-btn-primary">Save Hotspot</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- INSPECTOR TAB 2: Floor Metadata & WebGL2 Motion Style -->
+        <div class="inspector-pane" id="inspector-pane-floor" role="tabpanel" hidden>
+          <span class="admin-section-title">Floor Settings</span>
+          <div class="inspector-stack" id="floor-meta-controls">
+            <div class="field">
+              <label for="floor-label-input">Floor Label</label>
+              <input type="text" id="floor-label-input" class="floor-label-input" style="width:100%;" placeholder="Floor label" />
+            </div>
+            <div class="inspector-btn-row">
+              <button type="button" class="admin-btn admin-btn-sm" id="move-floor-down-btn" title="Move lower in building">↓ Lower</button>
+              <button type="button" class="admin-btn admin-btn-sm" id="move-floor-up-btn" title="Move higher in building">↑ Higher</button>
+              <button type="button" class="admin-btn admin-btn-sm admin-btn-danger" id="delete-floor-btn">Delete Floor</button>
+            </div>
+          </div>
+
+          <!-- Photo Floor Navigation Controls (Visible Only on Photo-Based Floors) -->
+          <div class="photo-nav-bar inspector-photo-nav" id="photo-nav-bar" style="display:none;">
+            <span class="admin-section-title">Walkthrough Motion &amp; Style</span>
+            <div class="field">
+              <label for="photo-style-select">Navigation Style</label>
+              <select id="photo-style-select" class="photo-nav-select" style="width:100%;min-width:0;">
+                <optgroup label="Spatial &amp; Camera">
+                  <option value="portal_dolly">Portal Dolly (Optical Push-Through)</option>
+                  <option value="doorway_iris">Architectural Doorway Portal</option>
+                  <option value="corridor_turn">3D Corridor Turn</option>
+                  <option value="spatial_depth">2.5D Spatial Parallax</option>
+                  <option value="steadicam_pan">Steadicam Velocity Pan</option>
+                </optgroup>
+                <optgroup label="Architectural Surfaces">
+                  <option value="fluted_glass">Fluted Glass Passage</option>
+                  <option value="partition_wipe">Architectural Partition Wipe</option>
+                  <option value="louver_sweep">Timber Louver Wave</option>
+                  <option value="horizon_glide">Gallery Horizon Glide</option>
+                  <option value="vertical_elevator">Vertical Section Rise</option>
+                </optgroup>
+                <optgroup label="Optical &amp; Light">
+                  <option value="focus_pull">Cinematic Focus-Pull</option>
+                  <option value="daylight_veil">Golden-Hour Daylight Veil</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="photo-feel-select">Motion Feel</label>
+              <select id="photo-feel-select" class="photo-nav-select" style="width:100%;min-width:0;">
+                <option value="architectural_flow">Architectural Flow (Balanced)</option>
+                <option value="gallery_calm">Gallery Calm (Slow Luxury)</option>
+                <option value="cinema_dolly">Weighted Cinema Dolly</option>
+                <option value="snappy_editorial">Crisp &amp; Direct (Fast)</option>
+              </select>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="photo-dwell-select">Room Motion</label>
+                <select id="photo-dwell-select" class="photo-nav-select" style="width:100%;min-width:0;">
+                  <option value="forward_dolly">Forward Dolly</option>
+                  <option value="lateral_pan">Panoramic Drift</option>
+                  <option value="crane_arc">Crane Arc</option>
+                  <option value="still_crisp">Pure Still</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="photo-intensity-select">Intensity</label>
+                <select id="photo-intensity-select" class="photo-nav-select" style="width:100%;min-width:0;">
+                  <option value="subtle">Subtle</option>
+                  <option value="cinematic">Cinematic</option>
+                  <option value="dramatic">Dramatic</option>
+                </select>
+              </div>
+            </div>
+            <label class="photo-nav-check">
+              <input type="checkbox" id="photo-velocity-toggle" checked />
+              <span>Velocity-Reactive Shutter Polish</span>
+            </label>
+            <div class="admin-hint" id="photo-style-desc"></div>
+            <div class="inspector-btn-row">
+              <button type="button" class="admin-btn admin-btn-sm" id="focal-mode-btn" title="Click on the room image to aim camera doorway focal point">⊕ Focal Point</button>
+              <a href="floor.html?floor=3" target="_blank" rel="noopener" class="admin-btn admin-btn-sm" id="preview-style-link">Test Style ↗</a>
+              <button type="button" class="admin-btn admin-btn-sm admin-btn-primary" id="save-style-btn">Save Style</button>
+            </div>
+            <span class="photo-nav-status" id="photo-nav-status"></span>
+          </div>
+        </div>
+
+        <!-- INSPECTOR TAB 3: Building Details & Ordering -->
+        <div class="inspector-pane" id="inspector-pane-building" role="tabpanel" hidden>
+          <span class="admin-section-title">Building Settings</span>
+          <div class="inspector-stack" id="building-manage-bar">
+            <div class="field">
+              <label for="building-name-input">Building Name</label>
+              <input type="text" id="building-name-input" class="floor-label-input" style="width:100%;" placeholder="e.g. Modern Living Pavilion" />
+            </div>
+            <div class="field">
+              <label for="building-purpose-input">Purpose / Category</label>
+              <input type="text" id="building-purpose-input" class="floor-label-input" style="width:100%;" list="purpose-suggestions" placeholder="e.g. Living Room" />
+              <datalist id="purpose-suggestions">
+                <option value="Residence"></option>
+                <option value="Living Room"></option>
+                <option value="Bedroom"></option>
+                <option value="Kitchen &amp; Dining"></option>
+                <option value="Workspace"></option>
+                <option value="Outdoor"></option>
+                <option value="Hospitality"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="building-facade-select">Facade Style</label>
+              <select id="building-facade-select" class="photo-nav-select" style="width:100%;min-width:0;">
+                <option value="concrete_timber">Concrete &amp; Timber</option>
+                <option value="travertine_brass">Travertine &amp; Brass</option>
+                <option value="charcoal_steel">Charcoal &amp; Steel</option>
+                <option value="terracotta_plaster">Terracotta Plaster</option>
+                <option value="nordic_chalk">Nordic Chalk</option>
+              </select>
+            </div>
+            <div class="inspector-btn-row">
+              <button type="button" class="admin-btn admin-btn-sm" id="move-building-prev-btn" title="Move building earlier">← Earlier</button>
+              <button type="button" class="admin-btn admin-btn-sm" id="move-building-next-btn" title="Move building later">→ Later</button>
+              <button type="button" class="admin-btn admin-btn-sm admin-btn-primary" id="save-building-btn">Save Building</button>
+            </div>
+            <div class="inspector-danger-zone">
+              <span class="admin-hint" id="building-hint">Deleting a building also removes all of its floors and hotspots.</span>
+              <button type="button" class="admin-btn admin-btn-sm admin-btn-danger" id="delete-building-btn">Delete Building</button>
+            </div>
+            <span class="photo-nav-status" id="building-save-status"></span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- VIEW 2: Sales & Orders -->
+    <section class="admin-view" id="view-sales" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi-card"><span class="kpi-label">Total Revenue</span><span class="kpi-value" id="kpi-revenue">$0</span></div>
+        <div class="kpi-card"><span class="kpi-label">Total Orders</span><span class="kpi-value" id="kpi-orders">0</span></div>
+        <div class="kpi-card"><span class="kpi-label">Pieces Sold</span><span class="kpi-value" id="kpi-units">0</span></div>
+        <div class="kpi-card"><span class="kpi-label">Registered Customers</span><span class="kpi-value" id="kpi-customers">0</span></div>
+      </div>
+
+      <div class="crm-split">
+        <div class="admin-panel">
+          <div class="admin-modal-header">
+            <span class="admin-section-title">All Orders</span>
+            <select id="orders-status-filter" class="status-select" aria-label="Filter orders by status">
+              <option value="all">All Statuses</option>
+              <option value="paid">Paid</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="data-table-wrap" id="admin-orders-table"></div>
+        </div>
+
+        <div class="admin-panel">
+          <span class="admin-section-title">Sold Furniture Breakdown</span>
+          <div class="data-table-wrap" id="admin-top-items-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Customers & Full History -->
+    <section class="admin-view" id="view-customers" style="display:none;">
+      <div class="crm-split">
+        <div class="admin-panel">
+          <div class="admin-modal-header">
+            <span class="admin-section-title">Registered Customers</span>
+            <input type="search" id="customer-search-input" class="floor-label-input" style="width:220px;" placeholder="Search name or email..." />
+          </div>
+          <div class="data-table-wrap" id="admin-customers-table"></div>
+        </div>
+
+        <aside class="admin-panel" id="customer-detail-panel">
+          <span class="admin-section-title">Customer History</span>
+          <p class="admin-hint">Select any customer from the left to inspect their orders, saved delivery addresses, payment cards, and active cart.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SDG 9.c Accessibility & Community Feedback -->
+    <section class="admin-view" id="view-feedback" style="display:none;">
+      <div class="admin-panel">
+        <div class="admin-modal-header">
+          <span class="admin-section-title">SDG 9.c Accessibility Reports &amp; Studio Inquiries</span>
+          <select id="feedback-status-filter" class="status-select" aria-label="Filter feedback by status">
+            <option value="all">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="in_review">In Review</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="data-table-wrap" id="admin-feedback-table"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Admin Users -->
+    <section class="admin-view" id="view-admins" style="display:none;">
+      <div class="crm-split">
+        <div class="admin-panel">
+          <span class="admin-section-title">Administrator Accounts</span>
+          <div class="data-table-wrap" id="admin-users-table"></div>
+        </div>
+        <div class="admin-panel">
+          <span class="admin-section-title">Add New Administrator</span>
+          <form class="admin-form" id="create-admin-form" style="border-top:none;padding-top:0;">
+            <div class="field"><label for="new-admin-name">Full Name</label><input id="new-admin-name" required /></div>
+            <div class="field"><label for="new-admin-email">Email</label><input type="email" id="new-admin-email" required /></div>
+            <div class="field"><label for="new-admin-password">Password (min 6 chars)</label><input type="password" id="new-admin-password" minlength="6" required /></div>
+            <div class="form-error-dark" id="new-admin-error" role="alert" aria-live="assertive"></div>
+            <button type="submit" class="admin-btn admin-btn-primary">Create Admin User</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Create New Building Modal -->
+  <div class="admin-modal-backdrop" id="create-building-backdrop" role="dialog" aria-modal="true" aria-labelledby="create-building-title">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h2 class="admin-modal-title" id="create-building-title">Create New Building</h2>
+        <button type="button" class="admin-btn admin-btn-sm" id="close-create-building-btn">Close</button>
+      </div>
+
+      <form class="admin-form" id="create-building-form" style="border-top:none;padding-top:0;">
+        <div class="field">
+          <label for="new-building-name">Building Name</label>
+          <input type="text" id="new-building-name" required placeholder="e.g. Modern Living Pavilion" />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="new-building-purpose">Purpose / Category</label>
+            <input type="text" id="new-building-purpose" list="purpose-suggestions" placeholder="e.g. Living Room" />
+          </div>
+          <div class="field">
+            <label for="new-building-facade">Facade Style</label>
+            <select id="new-building-facade" class="photo-nav-select" style="width:100%;min-width:0;">
+              <option value="concrete_timber">Concrete &amp; Timber</option>
+              <option value="travertine_brass">Travertine &amp; Brass</option>
+              <option value="charcoal_steel">Charcoal &amp; Steel</option>
+              <option value="terracotta_plaster">Terracotta Plaster</option>
+              <option value="nordic_chalk">Nordic Chalk</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-building-desc">Description (Optional)</label>
+          <input type="text" id="new-building-desc" placeholder="Curated minimalist sofas, lighting, and tables" />
+        </div>
+        <div class="form-error-dark" id="new-building-error" role="alert" aria-live="assertive"></div>
+        <div class="form-actions">
+          <button type="button" class="admin-btn" id="cancel-create-building-btn">Cancel</button>
+          <button type="submit" class="admin-btn admin-btn-primary" id="submit-create-building-btn">Create Building</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create New Floor Modal -->
+  <div class="admin-modal-backdrop" id="create-floor-backdrop" role="dialog" aria-modal="true" aria-labelledby="create-floor-title">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h2 class="admin-modal-title" id="create-floor-title">Create New Floor</h2>
+        <button type="button" class="admin-btn admin-btn-sm" id="close-create-floor-btn">Close</button>
+      </div>
+      <div class="admin-hint" id="create-floor-building-note"></div>
+
+      <div class="field">
+        <label for="new-floor-label">Floor Label</label>
+        <input type="text" id="new-floor-label" placeholder="e.g. Floor 07" />
+      </div>
+
+      <div class="field">
+        <label>Walkthrough Source</label>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn is-active" data-mode="images">Room Images</button>
+          <button type="button" class="mode-btn" data-mode="video">Video (.mp4 / .mov)</button>
+        </div>
+      </div>
+
+      <div class="field" id="create-photo-nav-fields">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="new-floor-style">Photo Navigation Style</label>
+            <select id="new-floor-style" class="photo-nav-select">
+              <optgroup label="Spatial &amp; Camera">
+                <option value="portal_dolly">Portal Dolly (Optical Push-Through)</option>
+                <option value="doorway_iris">Architectural Doorway Portal</option>
+                <option value="corridor_turn">3D Corridor Turn</option>
+                <option value="spatial_depth">2.5D Spatial Parallax</option>
+                <option value="steadicam_pan">Steadicam Velocity Pan</option>
+              </optgroup>
+              <optgroup label="Architectural Surfaces">
+                <option value="fluted_glass">Fluted Glass Passage</option>
+                <option value="partition_wipe">Architectural Partition Wipe</option>
+                <option value="louver_sweep">Timber Louver Wave</option>
+                <option value="horizon_glide">Gallery Horizon Glide</option>
+                <option value="vertical_elevator">Vertical Section Rise</option>
+              </optgroup>
+              <optgroup label="Optical &amp; Light">
+                <option value="focus_pull">Cinematic Focus-Pull</option>
+                <option value="daylight_veil">Golden-Hour Daylight Veil</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-floor-feel">Motion Feel</label>
+            <select id="new-floor-feel" class="photo-nav-select">
+              <option value="architectural_flow" selected>Architectural Flow (Balanced)</option>
+              <option value="gallery_calm">Gallery Calm (Slow Luxury)</option>
+              <option value="cinema_dolly">Weighted Cinema Dolly</option>
+              <option value="snappy_editorial">Crisp &amp; Direct (Fast)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-top:0.35rem;">
+          <div class="field">
+            <label for="new-floor-dwell">Room Motion</label>
+            <select id="new-floor-dwell" class="photo-nav-select">
+              <option value="forward_dolly" selected>Forward Dolly</option>
+              <option value="lateral_pan">Panoramic Drift (Sideways)</option>
+              <option value="crane_arc">Editorial Crane Arc</option>
+              <option value="still_crisp">Pure Still (Zero Zoom)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-floor-intensity">Intensity</label>
+            <select id="new-floor-intensity" class="photo-nav-select">
+              <option value="subtle">Subtle</option>
+              <option value="cinematic" selected>Cinematic</option>
+              <option value="dramatic">Dramatic</option>
+            </select>
+          </div>
+        </div>
+        <label class="photo-nav-check" style="margin-top:0.35rem;">
+          <input type="checkbox" id="new-floor-velocity" checked />
+          <span>Velocity-Reactive Shutter Polish</span>
+        </label>
+        <span class="admin-hint" id="new-floor-style-desc"></span>
+      </div>
+
+      <label class="upload-dropzone" id="upload-dropzone">
+        <input type="file" id="upload-file-input" accept="image/*" multiple />
+        <div id="upload-dropzone-text">Click or drop room images here (JPG, PNG, WebP — no limit)</div>
+      </label>
+
+      <div class="upload-preview-grid" id="upload-preview-grid"></div>
+
+      <div class="gen-progress-box" id="gen-progress-box">
+        <div class="gen-progress-track">
+          <div class="gen-progress-fill" id="gen-progress-fill"></div>
+        </div>
+        <div class="gen-progress-text" id="gen-progress-text">Preparing...</div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="admin-btn" id="cancel-create-floor-btn">Cancel</button>
+        <button type="button" class="admin-btn admin-btn-primary" id="submit-create-floor-btn">Generate Floor</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="atelier-site-footer"></div>
+  <script src="js/site-shell.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
