@@ -19,6 +19,7 @@
 
 <br />
 
+[Interface Gallery](#interface-gallery) ·
 [Highlights](#highlights) ·
 [Architecture](#system-architecture) ·
 [Pages](#all-8-connected-pages) ·
@@ -33,22 +34,22 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="floors/solstice_f1/rooms_mobile/room_01.webp" alt="Solstice Living Pavilion — Living Room Walkthrough" width="100%" />
-      <sub><strong>Solstice Living Pavilion</strong> · Travertine &amp; Brass · Living Collections</sub>
+      <img src="docs/screenshots/01_storefront_day.webp" alt="Atelier 3D Architectural Boulevard — Day Mode" width="100%" />
+      <sub><strong>3D Architectural Boulevard</strong> · Day Mode</sub>
     </td>
     <td width="50%" align="center">
-      <img src="floors/atelier_f1/rooms_mobile/room_01.webp" alt="Atelier Loft and Studio — Editorial Interior" width="100%" />
-      <sub><strong>Atelier Loft &amp; Studio</strong> · Terracotta Plaster · Editorial Interiors</sub>
+      <img src="docs/screenshots/02_storefront_night.webp" alt="Atelier 3D Architectural Boulevard — Night Mode" width="100%" />
+      <sub><strong>3D Architectural Boulevard</strong> · Night Mode</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="floors/vespera_f1/rooms_mobile/room_01.webp" alt="Vespera Residence and Kitchens — Kitchen Architecture" width="100%" />
-      <sub><strong>Vespera Residence &amp; Kitchens</strong> · Concrete &amp; Timber · Culinary Spaces</sub>
+      <img src="docs/screenshots/03_building_cutaway.webp" alt="Solstice Living Pavilion — GPU FLIP Building Cutaway" width="100%" />
+      <sub><strong>GPU FLIP Building Cutaway</strong> · Solstice Living Pavilion</sub>
     </td>
     <td width="50%" align="center">
-      <img src="floors/belvedere_f1/rooms_mobile/room_01.webp" alt="Belvedere Showroom and Terrace — Hospitality Suite" width="100%" />
-      <sub><strong>Belvedere Showroom &amp; Terrace</strong> · Charcoal Steel · Hospitality &amp; Work</sub>
+      <img src="docs/screenshots/04_walkthrough_hotspots.webp" alt="WebGL2 Room Walkthrough with Glowing Glass Hotspots and Price Tooltip" width="100%" />
+      <sub><strong>WebGL2 Room Walkthrough</strong> · Glass Hotspots &amp; Price Tooltip</sub>
     </td>
   </tr>
 </table>
@@ -70,6 +71,192 @@
 | **Low-Bandwidth Footprint** | **150.7 KB** Lite Mode Catalog · **153.4 KB** SDG 9.c Hub · **415.8 KB** Full 3D Storefront |
 | **Database Layer** | **PostgreSQL 18.7** (Docker) · **14 normalized tables (3NF)** · **16 FKs** · **39 indexes** · ACID `FOR UPDATE` checkout |
 | **Responsive & Accessible** | **0 px** horizontal overflow across `390px`, `768px`, and `1280px` · `>= 44×44 px` mobile touch targets · Day & Night themes |
+
+---
+
+## Interface Gallery
+
+Every page, theme, interactive overlay, Studio Admin workspace tab, and mobile viewport captured live on `http://localhost:8080/` (**35 UI views total**, encoded as crisp WebP under [`docs/screenshots/`](docs/screenshots/)).
+
+### 1. Storefront Accessibility Modes & Walkthrough Overlays (`index.html`, `floor.html`)
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/05_storefront_oku_panel.webp" alt="Storefront with OKU Accessibility Panel Open" width="100%" />
+      <sub><strong>Persistent OKU Toolbar</strong> · Text Scale, Night, High-Contrast, Motion &amp; Lite Mode</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/06_storefront_high_contrast.webp" alt="Storefront in WCAG AAA High-Contrast Mode" width="100%" />
+      <sub><strong>High-Contrast Mode</strong> · Enhanced Borders &amp; Maximum Legibility</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/07_walkthrough_product_modal.webp" alt="Curated Furniture Detail Modal" width="100%" />
+      <sub><strong>Furniture Detail Modal</strong> · Material, Dimensions, Price &amp; Add to Cart</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/08_walkthrough_cart_overlay.webp" alt="End-of-Floor 3-Step Cart and Checkout Overlay" width="100%" />
+      <sub><strong>End-of-Floor 3-Step Checkout</strong> · 01 Cart → 02 Checkout → 03 Confirmed</sub>
+    </td>
+  </tr>
+</table>
+
+### 2. Lightweight Catalog & UN SDG 9.c Digital Inclusion (`catalog.html`, `accessibility.html`)
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/09_catalog_day.webp" alt="Curated Furniture Catalog — Day Mode" width="100%" />
+      <sub><strong>Curated Furniture Catalog (Day)</strong> · Live Search, Building Filter, Sort &amp; Pagination</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/10_catalog_night.webp" alt="Curated Furniture Catalog — Night Mode" width="100%" />
+      <sub><strong>Curated Furniture Catalog (Night)</strong> · Obsidian Cards &amp; Warm Brass Accents</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/11_catalog_lite_mode.webp" alt="Catalog in Low-Bandwidth Lite Mode" width="100%" />
+      <sub><strong>Low-Bandwidth Lite Mode</strong> · 150.7 KB Text-First Directory (54.9% Smaller)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/12_accessibility_day.webp" alt="UN SDG 9.c Accessibility and Low-Bandwidth Hub — Day Mode" width="100%" />
+      <sub><strong>SDG 9.c Accessibility Hub (Day)</strong> · Inline OKU Controls &amp; AT-9001 Public Tracker</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/13_accessibility_night.webp" alt="UN SDG 9.c Accessibility and Low-Bandwidth Hub — Night Mode" width="65%" />
+      <br />
+      <sub><strong>SDG 9.c Accessibility Hub (Night)</strong> · Persistent Dark Theme &amp; Community Feedback Portal</sub>
+    </td>
+  </tr>
+</table>
+
+### 3. Editorial Pages & Customer Portal (`about.html`, `contact.html`, `account.html`)
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/14_about_day.webp" alt="About Atelier Architecture and Materials" width="100%" />
+      <sub><strong>About Atelier</strong> · Architectural Philosophy, Material Swatches &amp; SDG 9.c Mission</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/15_contact_day.webp" alt="Contact Atelier Studio and Flagship Showrooms" width="100%" />
+      <sub><strong>Contact &amp; Showrooms</strong> · Step-Free OKU Access Notes &amp; DB-Backed Inquiry Form</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/16_account_day.webp" alt="Customer Account Portal — Day Mode" width="100%" />
+      <sub><strong>Customer Portal (Day)</strong> · Order History, Delivery Addresses &amp; Masked Cards</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/17_account_night.webp" alt="Customer Account Portal — Night Mode" width="100%" />
+      <sub><strong>Customer Portal (Night)</strong> · Persistent Dark Theme Across Account Views</sub>
+    </td>
+  </tr>
+</table>
+
+### 4. Studio Admin Control Panel (`admin.html` — All 5 Tabs, 3 Inspector Modes & Modals)
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/18_admin_login_gate.webp" alt="Admin RBAC Sign-In Gate" width="100%" />
+      <sub><strong>Admin Sign-In Gate</strong> · Server-Side Role Guard (HTTP 401 / 403)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/19_admin_studio_hotspots_day.webp" alt="Studio Admin Canvas-First Hotspots Workspace — Day Mode" width="100%" />
+      <sub><strong>Studio Workspace (Day)</strong> · Draggable Hotspot Pins &amp; Hotspots Inspector</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/20_admin_studio_night.webp" alt="Studio Admin Canvas-First Hotspots Workspace — Night Mode" width="100%" />
+      <sub><strong>Studio Workspace (Night)</strong> · High-Contrast Dark Editorial CMS</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/21_admin_room_gallery.webp" alt="Unlimited Floor Plan Images Gallery" width="100%" />
+      <sub><strong>Floor Plan Images Gallery</strong> · Unlimited Photo Uploads &amp; Safe Single-Room Removal</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/22_admin_inspector_floor_style.webp" alt="Floor and Style Inspector Tab" width="100%" />
+      <sub><strong>Floor &amp; Style Inspector</strong> · 12 WebGL2 Shaders, Motion Feel, Dwell &amp; Focal Target</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/23_admin_inspector_building.webp" alt="Building Settings Inspector Tab" width="100%" />
+      <sub><strong>Building Inspector</strong> · Facade Style, Category, Reorder &amp; Cascade Delete</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/24_admin_modal_new_building.webp" alt="Create New Building Modal" width="100%" />
+      <sub><strong>Create New Building Modal</strong> · 5 Architectural Facade Styles</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/25_admin_modal_new_floor.webp" alt="Create New Floor Modal" width="100%" />
+      <sub><strong>Create New Floor Modal</strong> · Unlimited Room Photos or Video Upload</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/26_admin_tab_sales_orders.webp" alt="Admin Sales KPIs and Orders Tab" width="100%" />
+      <sub><strong>Sales &amp; Orders Tab</strong> · Live Revenue KPIs, Order Status Filter &amp; Sold Breakdown</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/27_admin_tab_customers.webp" alt="Admin Customers CRM Tab" width="100%" />
+      <sub><strong>Customers CRM Tab</strong> · Searchable Directory &amp; Per-Customer History Drawer</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/28_admin_tab_sdg9_feedback.webp" alt="Admin SDG 9 Feedback Moderation Tab" width="100%" />
+      <sub><strong>SDG 9 Feedback Tab</strong> · Public Accessibility Report Queue &amp; Official Replies</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/29_admin_tab_admins.webp" alt="Admin Accounts Management Tab" width="100%" />
+      <sub><strong>Admins Tab</strong> · Administrator Roster &amp; New Admin Creation</sub>
+    </td>
+  </tr>
+</table>
+
+### 5. Mobile Responsive Views (`390×844 px` · 0 px Horizontal Overflow)
+
+<table>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="docs/screenshots/30_mobile_storefront.webp" alt="Mobile Storefront at 390x844" width="100%" />
+      <sub><strong>Mobile Storefront</strong></sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="docs/screenshots/31_mobile_hamburger_menu.webp" alt="Mobile Hamburger Navigation Menu" width="100%" />
+      <sub><strong>Collapsible Menu (44×44 px)</strong></sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="docs/screenshots/32_mobile_walkthrough.webp" alt="Adaptive Mobile WebGL2 Walkthrough" width="100%" />
+      <sub><strong>Mobile Walkthrough (1440px)</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="docs/screenshots/33_mobile_catalog.webp" alt="Mobile Furniture Catalog" width="100%" />
+      <sub><strong>Mobile Catalog</strong></sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="docs/screenshots/34_mobile_accessibility.webp" alt="Mobile UN SDG 9.c Accessibility Hub" width="100%" />
+      <sub><strong>Mobile SDG 9.c Hub</strong></sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="docs/screenshots/35_mobile_admin.webp" alt="Mobile Studio Admin Panel" width="100%" />
+      <sub><strong>Mobile Admin CMS</strong></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -293,6 +480,8 @@ Atelier/
 │   ├── accessibility.js         # Public SDG 9.c feedback submission & AT-XXXX live tracker
 │   ├── account.js               # Customer authentication, order history, addresses & masked cards
 │   └── admin.js                 # 5-tab Canvas-First Studio CMS, media uploader, CRM & feedback moderation
+├── docs/
+│   └── screenshots/             # 35 verified live UI screenshots (Desktop, Night Mode, OKU, Admin & Mobile)
 ├── server.py                    # Python ThreadingHTTPServer, CSRF/RBAC guards, headers & FFmpeg worker
 ├── db.py                        # psycopg ConnectionPool, scrypt auth, ACID checkout & complex SQL analytics
 ├── schema.sql                   # 14-table PostgreSQL 18 DDL (3NF, 16 FKs, 39 indexes)
